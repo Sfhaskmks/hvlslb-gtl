@@ -2,12 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Моя CRM</title>
+<title>PRO Holdings inc</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="CRM">
+<meta name="apple-mobile-web-app-title" content="PRO Holdings inc">
 <meta name="theme-color" content="#111827">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
@@ -45,10 +45,15 @@ h1{margin:0;font-size:24px;font-weight:700;color:#fff}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--ac);color:#fff;font-size:16px;font-weight:600;margin-top:8px}
 .btn.g{background:var(--bg);color:var(--tx)}.btn.d{background:none;color:#ef4444}
 .emp{text-align:center;color:var(--mu);padding:40px 16px}
+.fg{display:flex;flex-wrap:wrap;margin:4px -4px}.ft{width:76px;margin:4px;text-align:center;font-size:11px;color:var(--mu)}.ft .th{width:76px;height:76px;border-radius:12px;border:1px solid var(--ln);background:var(--bg) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--mu)}.ft .nm2{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:3px}
+.vw{position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:8;display:none;flex-direction:column}.vw.on{display:flex}
+.vh{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;color:#fff}
+.vb{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex}.vb img{margin:auto;max-width:100%;max-height:100%}.vb.z img{max-width:none;max-height:none;width:300%;margin:0}
+.vf{padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#111}
 </style>
 </head>
 <body>
-<header><h1>Моя CRM</h1><button class="chip" id="bk" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">Копия</button></header>
+<header><h1>PRO Holdings inc</h1><button class="chip" id="bk" style="background:rgba(255,255,255,.14);color:#fff;border-color:transparent">Копия</button></header>
 <div class="row" id="cos"></div>
 <div class="row" id="tiles"></div>
 <div style="display:flex;margin:6px 16px"><input class="q" id="q" placeholder="Поиск клиента" style="margin:0;flex:1;width:auto"><select class="q" id="sort" style="margin:0 0 0 8px;width:auto"><option value="new">Новые</option><option value="sum">По сумме</option><option value="name">По имени</option><option value="due">По дате</option></select></div>
@@ -56,6 +61,7 @@ h1{margin:0;font-size:24px;font-weight:700;color:#fff}
 <div id="list"></div>
 <button class="fab" id="add" aria-label="Добавить">+</button>
 <div class="sh" id="sh"><div class="pn" id="pn"></div></div>
+<input type="file" id="fi" multiple style="position:fixed;left:-999px;top:0;opacity:0"><div class="vw" id="vw"></div>
 <script>
 var ST=["Новый","Переговоры","Оплата","Закрыт","Отказ"],COL=["#3b82f6","#f59e0b","#8b5cf6","#22c55e","#ef4444"];
 var D={cos:[{id:1,name:"Компания А"},{id:2,name:"Компания Б"}],cl:[
@@ -85,27 +91,65 @@ function list(){
  $("sum").innerHTML=L.length+" клиентов · "+fm(L.reduce(function(a,c){return a+(Number(c.sum)||0)},0))+(nOd?' · <span style="color:#ef4444">просрочено: '+nOd+'</span>':"");
  $("list").innerHTML=L.length?L.map(function(c){
   var col=COL[c.st],ph=c.phone.replace(/[^+\d]/g,""),od=c.due&&c.due<t&&c.st<3;
-  return'<div class="c" data-id="'+c.id+'" style="border-left-color:'+col+';background:linear-gradient(90deg,'+rgba(col,.14)+',transparent 70%),var(--card)"><div class="top"><div><div class="nm">'+esc(c.name)+'</div><div class="sub">'+esc(coName(c.co))+' · '+fm(c.sum)+'</div></div><span class="bd" style="background:'+rgba(col,.2)+';color:'+col+'">'+ST[c.st]+'</span></div>'+
+  return'<div class="c" data-id="'+c.id+'" style="border-left-color:'+col+';background:linear-gradient(90deg,'+rgba(col,.14)+',transparent 70%),var(--card)"><div class="top"><div><div class="nm">'+esc(c.name)+'</div><div class="sub">'+esc(coName(c.co))+' · '+fm(c.sum)+((c.files&&c.files.length)?' · файлов: '+c.files.length:"")+'</div></div><span class="bd" style="background:'+rgba(col,.2)+';color:'+col+'">'+ST[c.st]+'</span></div>'+
   (c.note?'<div class="sub" style="color:var(--tx)">'+esc(c.note)+'</div>':"")+
   (c.due?'<div class="due" style="color:'+(od?"#ef4444":"var(--mu)")+'">'+(od?"Просрочено: ":"Связаться: ")+esc(c.due)+'</div>':"")+
   ((ph||c.email)?'<div class="act">'+(ph?'<a href="tel:'+ph+'">Позвонить</a><a href="sms:'+ph+'">Сообщение</a>':"")+(c.email?'<a href="mailto:'+esc(c.email)+'">Email</a>':"")+'</div>':"")+'</div>'}).join(""):'<div class="emp">Пока пусто. Нажмите +</div>';
 }
 function all(){renderTop();list()}
-function open_(h){$("pn").onclick=null;$("pn").innerHTML=h;$("sh").classList.add("on")}
-function close_(){$("sh").classList.remove("on")}
+var onCl=null;
+function open_(h){onCl=null;$("pn").onclick=null;$("pn").innerHTML=h;$("sh").classList.add("on")}
+function close_(){$("sh").classList.remove("on");var f=onCl;onCl=null;if(f)f()}
 function form(c){
- var e=!!c,F=c||{co:D.cur||D.cos[0].id,name:"",phone:"",email:"",note:"",st:0,sum:"",due:""},sel=F.st;
- open_('<h2>'+(e?"Клиент":"Новый клиент")+'</h2><input class="in" id="fn" placeholder="Имя или название" value="'+esc(F.name)+'"><input class="in" id="fp" type="tel" placeholder="+1 416 555-0100" value="'+esc(F.phone)+'"><input class="in" id="fe" type="email" placeholder="Email" value="'+esc(F.email)+'"><input class="in" id="fs" type="number" inputmode="decimal" placeholder="Сумма сделки, CAD" value="'+esc(F.sum)+'"><select class="in" id="fc">'+D.cos.map(function(o){return'<option value="'+o.id+'"'+(o.id===F.co?" selected":"")+'>'+esc(o.name)+'</option>'}).join("")+'</select><div class="stg" id="stg">'+ST.map(function(n,i){return'<button data-s="'+i+'" style="border-color:'+COL[i]+'">'+n+'</button>'}).join("")+'</div><label class="sub">Связаться (дата)</label><input class="in" id="fd" type="date" value="'+esc(F.due)+'"><textarea class="in" id="fo" rows="3" placeholder="Заметка">'+esc(F.note)+'</textarea><button class="btn" id="ok">Сохранить</button><button class="btn g" id="cx">Отмена</button>'+(e?'<button class="btn d" id="del">Удалить</button>':""));
+ var e=!!c,F=c||{co:D.cur||D.cos[0].id,name:"",phone:"",email:"",note:"",st:0,sum:"",due:""},sel=F.st,fl=(F.files||[]).slice(),added=[],removed=[],urls=[];
+ open_('<h2>'+(e?"Клиент":"Новый клиент")+'</h2><input class="in" id="fn" placeholder="Имя или название" value="'+esc(F.name)+'"><input class="in" id="fp" type="tel" placeholder="+1 416 555-0100" value="'+esc(F.phone)+'"><input class="in" id="fe" type="email" placeholder="Email" value="'+esc(F.email)+'"><input class="in" id="fs" type="number" inputmode="decimal" placeholder="Сумма сделки, CAD" value="'+esc(F.sum)+'"><select class="in" id="fc">'+D.cos.map(function(o){return'<option value="'+o.id+'"'+(o.id===F.co?" selected":"")+'>'+esc(o.name)+'</option>'}).join("")+'</select><div class="stg" id="stg">'+ST.map(function(n,i){return'<button data-s="'+i+'" style="border-color:'+COL[i]+'">'+n+'</button>'}).join("")+'</div><label class="sub">Связаться (дата)</label><input class="in" id="fd" type="date" value="'+esc(F.due)+'"><textarea class="in" id="fo" rows="3" placeholder="Заметка">'+esc(F.note)+'</textarea><div class="sub" style="margin-top:8px">Файлы</div><div class="row" style="padding:6px 0"><button class="chip" data-a="draw">+ Чертёж</button><button class="chip" data-a="photo">+ Фото</button><button class="chip" data-a="est">+ Estimate</button></div><div id="fl"></div><div class="sub" id="fm"></div><button class="btn" id="ok">Сохранить</button><button class="btn g" id="cx">Отмена</button>'+(e?'<button class="btn d" id="del">Удалить</button>':""));
  function paint(){var b=$("stg").children;for(var i=0;i<b.length;i++){b[i].style.background=i===sel?COL[i]:"transparent";b[i].style.color=i===sel?"#fff":COL[i]}}
  paint();
+ var S={fl:fl,added:added,removed:removed,urls:urls};
+ onCl=function(){added.forEach(delF);urls.forEach(function(u){URL.revokeObjectURL(u)})};
+ drawFiles(S);
+ $("pn").onclick=function(ev){var a=ev.target.closest("[data-a]"),t=ev.target.closest("[data-fi]");
+  if(a){FT=a.dataset.a;var i=$("fi");i.accept=AC[FT];i.value="";i.click()}
+  else if(t)view(S,fl.filter(function(x){return x.id===t.dataset.fi})[0])};
+ $("fi").onchange=function(){var ty=FT,L=[].slice.call(this.files||[]),m=$("fm");if(!ty||!L.length)return;m.style.color="var(--mu)";m.textContent="Загрузка…";
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+  L.reduce(function(p,f){return p.then(function(){return addFile(f,ty).then(function(x){fl.push(x);added.push(x.id);drawFiles(S)})})},Promise.resolve()).then(function(){m.textContent=""}).catch(function(){m.style.color="#ef4444";m.textContent="Не удалось сохранить файл. Проверьте свободное место на iPhone."})};
  $("stg").onclick=function(ev){var t=ev.target.closest("button");if(t){sel=+t.dataset.s;paint()}};
  $("ok").onclick=function(){var n=$("fn").value.trim();if(!n){$("fn").focus();return}
-  var o={name:n,phone:$("fp").value,sum:+$("fs").value||0,co:+$("fc").value,st:sel,note:$("fo").value,due:$("fd").value,email:$("fe").value};
-  if(e)Object.assign(c,o);else D.cl.unshift(Object.assign({id:Date.now()},o));
+  var o={name:n,phone:$("fp").value,sum:+$("fs").value||0,co:+$("fc").value,st:sel,note:$("fo").value,due:$("fd").value,email:$("fe").value,files:fl};
+  if(e)Object.assign(c,o);else D.cl.unshift(Object.assign({id:Date.now()},o));removed.forEach(delF);onCl=null;urls.forEach(function(u){URL.revokeObjectURL(u)});
   save();close_();all()};
  $("cx").onclick=close_;
- if(e)$("del").onclick=function(){$("del").textContent="Точно удалить?";$("del").onclick=function(){D.cl=D.cl.filter(function(x){return x!==c});save();close_();all()}};
+ if(e)$("del").onclick=function(){$("del").textContent="Точно удалить?";$("del").onclick=function(){(c.files||[]).forEach(function(f){delF(f.id)});D.cl=D.cl.filter(function(x){return x!==c});save();close_();all()}};
 }
+var TY=[["draw","Чертёж"],["photo","Фото"],["est","Estimate"]],AC={draw:"image/*,application/pdf,.pdf,.dwg,.dxf",photo:"image/*",est:"application/pdf,image/*,.pdf,.xls,.xlsx,.doc,.docx,.csv"},FT=null,dbp=null;
+function idb(){return dbp||(dbp=new Promise(function(ok,no){var r=indexedDB.open("crmfiles",1);r.onupgradeneeded=function(){r.result.createObjectStore("f",{keyPath:"id"})};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}))}
+function tx(m,fn){return idb().then(function(d){return new Promise(function(ok,no){var t=d.transaction("f",m),q=fn(t.objectStore("f"));t.oncomplete=function(){ok(q&&q.result)};t.onerror=t.onabort=function(){no(t.error)}})})}
+function putF(r){return tx("readwrite",function(s){return s.put(r)})}
+function getF(id){return tx("readonly",function(s){return s.get(id)})}
+function delF(id){return tx("readwrite",function(s){return s.delete(id)}).catch(function(){})}
+function shrink(f,mx,qa){return new Promise(function(ok){var u=URL.createObjectURL(f),im=new Image();
+ im.onload=function(){var k=Math.min(1,mx/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement("canvas"),g;cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);cv.toBlob(function(b){ok(b)},"image/jpeg",qa)};
+ im.onerror=function(){URL.revokeObjectURL(u);ok(null)};im.src=u})}
+function addFile(f,ty){var im=f.type.indexOf("image/")===0,id=Date.now()+"_"+Math.random().toString(36).slice(2,7),tn=TY.filter(function(t){return t[0]===ty})[0][1];
+ return(im?shrink(f,ty==="draw"?2800:1800,.85):Promise.resolve(null)).then(function(big){return(im?shrink(f,200,.7):Promise.resolve(null)).then(function(th){
+  var b=big||f,nm=f.name||"";if(!nm||/^image\./i.test(nm))nm=tn+" "+today();if(im&&big)nm=nm.replace(/\.[^.]+$/,"")+".jpg";
+  return putF({id:id,blob:b,thumb:th}).then(function(){return{id:id,ty:ty,name:nm,mime:b.type||f.type||"",size:b.size}})})})}
+function drawFiles(S){var h="";
+ TY.forEach(function(t){var a=S.fl.filter(function(x){return x.ty===t[0]});if(!a.length)return;
+  h+='<div class="sub" style="margin-top:6px">'+t[1]+': '+a.length+'</div><div class="fg">'+a.map(function(x){return'<div class="ft" data-fi="'+x.id+'"><div class="th" id="t'+x.id+'">'+(x.mime.indexOf("image/")===0?"":esc((x.name.split(".").pop()||"").slice(0,4).toUpperCase()))+'</div><div class="nm2">'+esc(x.name)+'</div></div>'}).join("")+'</div>'});
+ $("fl").innerHTML=h;
+ S.fl.forEach(function(x){if(x.mime.indexOf("image/")!==0)return;getF(x.id).then(function(r){var el=$("t"+x.id);if(!el)return;if(r&&r.thumb){var u=URL.createObjectURL(r.thumb);S.urls.push(u);el.style.backgroundImage="url("+u+")"}else el.textContent="IMG"}).catch(function(){})})}
+function view(S,x){getF(x.id).then(function(r){
+ if(!r||!r.blob){$("fm").style.color="#ef4444";$("fm").textContent="Файл не найден на этом устройстве (в резервную копию файлы не входят).";return}
+ var u=URL.createObjectURL(r.blob),im=x.mime.indexOf("image/")===0,v=$("vw");
+ v.innerHTML='<div class="vh"><b style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">'+esc(x.name)+'</b><button class="chip" id="vx" style="margin-left:12px">Закрыть</button></div><div class="vb" id="vb">'+(im?'<img src="'+u+'">':'<div class="emp" style="margin:auto">'+esc(x.name)+'<br>'+Math.max(1,Math.round(x.size/1024))+' КБ</div>')+'</div><div class="vf">'+(im?'<div class="sub" style="text-align:center;margin:0 0 6px">Нажмите на фото, чтобы увеличить</div>':"")+'<button class="btn" id="vs">Открыть или сохранить</button><button class="btn d" id="vd">Удалить</button></div>';
+ v.classList.add("on");
+ function shut(){v.classList.remove("on");v.innerHTML="";URL.revokeObjectURL(u)}
+ $("vx").onclick=shut;
+ if(im)$("vb").onclick=function(){this.classList.toggle("z")};
+ $("vs").onclick=function(){var f=new File([r.blob],x.name,{type:x.mime});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else window.open(u)};
+ $("vd").onclick=function(){var b=$("vd");b.textContent="Точно удалить?";b.onclick=function(){S.fl.splice(S.fl.indexOf(x),1);S.removed.push(x.id);shut();drawFiles(S)}}})}
 function manageCos(){
  open_('<h2>Компании</h2>'+D.cos.map(function(o){var n=D.cl.filter(function(c){return c.co===o.id}).length;return'<div style="display:flex;align-items:center"><input class="in" data-r="'+o.id+'" value="'+esc(o.name)+'"><button class="chip" data-x="'+o.id+'" style="margin-left:8px;color:#ef4444">Удалить</button></div><div class="sub" id="m'+o.id+'">Клиентов: '+n+'</div>'}).join("")+'<input class="in" id="cn" placeholder="Новая компания" style="margin-top:12px"><button class="btn" id="ok">Сохранить</button><button class="btn g" id="cx">Закрыть</button>');
  $("pn").onclick=function(ev){var x=ev.target.closest("[data-x]");if(!x)return;var id=+x.dataset.x,n=D.cl.filter(function(c){return c.co===id}).length,m=$("m"+id);
@@ -118,7 +162,7 @@ function manageCos(){
  $("cx").onclick=close_;
 }
 function backup(){
- open_('<h2>Резервная копия</h2><p class="sub">Скопируйте текст и сохраните в Заметки. Чтобы восстановить, вставьте текст сюда и нажмите «Восстановить».</p><textarea class="in" id="bt" rows="8"></textarea><button class="btn" id="cp">Скопировать</button><button class="btn g" id="rs">Восстановить</button><button class="btn g" id="cx">Закрыть</button>');
+ open_('<h2>Резервная копия</h2><p class="sub">Скопируйте текст и сохраните в Заметки. Чтобы восстановить, вставьте текст сюда и нажмите «Восстановить». Файлы (чертежи, фото, estimate) в копию не входят: они хранятся только на этом iPhone.</p><textarea class="in" id="bt" rows="8"></textarea><button class="btn" id="cp">Скопировать</button><button class="btn g" id="rs">Восстановить</button><button class="btn g" id="cx">Закрыть</button>');
  $("bt").value=JSON.stringify({cos:D.cos,cl:D.cl});
  $("cp").onclick=function(){var t=$("bt"),ok=false;t.focus();t.select();t.setSelectionRange(0,999999);try{ok=document.execCommand("copy")}catch(e){}$("cp").textContent=ok?"Скопировано":"Текст выделен, нажмите «Скопировать» в меню iPhone"};
  $("rs").onclick=function(){try{var o=JSON.parse($("bt").value);if(!o.cos||!o.cl)throw 0;D.cos=o.cos;D.cl=o.cl;D.cur=0;D.f=-1;save();close_();all()}catch(e){$("rs").textContent="Неверный текст"}};

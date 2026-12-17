@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Моя CRM</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,7 +16,7 @@
 :root{--bg:#f2f3f7;--card:#fff;--tx:#12151c;--mu:#6b7280;--ln:#e4e6ec;--ac:#2563eb;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0d0f14;--card:#181b22;--tx:#f2f4f8;--mu:#9aa1ae;--ln:#272b34;--ac:#6b9bff}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,sans-serif;padding:0 0 110px;overscroll-behavior-y:none;-webkit-touch-callout:none;touch-action:manipulation}.c,.chip,.tile,.btn,.fab,header,.sum{-webkit-user-select:none;user-select:none}.in,textarea,input{-webkit-user-select:text;user-select:text}.c,.chip,.tile,.btn,.fab{transition:transform .1s}.c:active,.chip:active,.tile:active,.btn:active,.fab:active{transform:scale(.97)}
+html{background:var(--bg);-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,sans-serif;padding:0 0 110px;overscroll-behavior-y:none;-webkit-touch-callout:none;touch-action:manipulation}.in,textarea,input{-webkit-user-select:text;user-select:text}.c,.chip,.tile,.btn,.fab{transition:transform .1s}.c:active,.chip:active,.tile:active,.btn:active,.fab:active{transform:scale(.97)}
 header{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;background:#111827;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 12px}
 h1{margin:0;font-size:24px;font-weight:700;color:#fff}
 .row{display:flex;overflow-x:auto;padding:8px 16px;-webkit-overflow-scrolling:touch}
@@ -36,8 +36,8 @@ h1{margin:0;font-size:24px;font-weight:700;color:#fff}
 .act a:last-child{margin-right:0}
 .due{font-size:13px;margin-top:6px;font-weight:500}
 .fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:34px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.sh{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:5;visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}.sh.on{visibility:visible;opacity:1}
-.pn{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.sh.on .pn{transform:none}
+.sh{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:5}.sh.on{display:flex;animation:fd .2s}@keyframes fd{from{opacity:0}to{opacity:1}}
+.pn{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto;-webkit-overflow-scrolling:touch}.sh.on .pn{animation:su .28s cubic-bezier(.2,.8,.2,1)}@keyframes su{from{transform:translateY(60%)}to{transform:none}}
 .pn h2{margin:0 0 10px}
 .in{width:100%;margin:5px 0;padding:12px;font-size:16px;font-family:inherit;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx)}
 .stg{display:flex;flex-wrap:wrap;margin:6px -4px}
@@ -54,6 +54,7 @@ h1{margin:0;font-size:24px;font-weight:700;color:#fff}
 <div style="display:flex;margin:6px 16px"><input class="q" id="q" placeholder="Поиск клиента" style="margin:0;flex:1;width:auto"><select class="q" id="sort" style="margin:0 0 0 8px;width:auto"><option value="new">Новые</option><option value="sum">По сумме</option><option value="name">По имени</option><option value="due">По дате</option></select></div>
 <div class="sum" id="sum"></div>
 <div id="list"></div>
+<div class="sum" style="text-align:center;margin-top:20px">версия 3</div>
 <button class="fab" id="add" aria-label="Добавить">+</button>
 <div class="sh" id="sh"><div class="pn" id="pn"></div></div>
 <script>
@@ -97,7 +98,7 @@ function form(c){
  var e=!!c,F=c||{co:D.cur||D.cos[0].id,name:"",phone:"",email:"",note:"",st:0,sum:"",due:""},sel=F.st;
  open_('<h2>'+(e?"Клиент":"Новый клиент")+'</h2><input class="in" id="fn" placeholder="Имя или название" value="'+esc(F.name)+'"><input class="in" id="fp" type="tel" placeholder="+1 416 555-0100" value="'+esc(F.phone)+'"><input class="in" id="fe" type="email" placeholder="Email" value="'+esc(F.email)+'"><input class="in" id="fs" type="number" inputmode="decimal" placeholder="Сумма сделки, CAD" value="'+esc(F.sum)+'"><select class="in" id="fc">'+D.cos.map(function(o){return'<option value="'+o.id+'"'+(o.id===F.co?" selected":"")+'>'+esc(o.name)+'</option>'}).join("")+'</select><div class="stg" id="stg">'+ST.map(function(n,i){return'<button data-s="'+i+'" style="border-color:'+COL[i]+'">'+n+'</button>'}).join("")+'</div><label class="sub">Связаться (дата)</label><input class="in" id="fd" type="date" value="'+esc(F.due)+'"><textarea class="in" id="fo" rows="3" placeholder="Заметка">'+esc(F.note)+'</textarea><button class="btn" id="ok">Сохранить</button><button class="btn g" id="cx">Отмена</button>'+(e?'<button class="btn d" id="del">Удалить</button>':""));
  function paint(){var b=$("stg").children;for(var i=0;i<b.length;i++){b[i].style.background=i===sel?COL[i]:"transparent";b[i].style.color=i===sel?"#fff":COL[i]}}
- paint();
+ paint();if(!e)$("fn").focus();
  $("stg").onclick=function(ev){var t=ev.target.closest("button");if(t){sel=+t.dataset.s;paint()}};
  $("ok").onclick=function(){var n=$("fn").value.trim();if(!n){$("fn").focus();return}
   var o={name:n,phone:$("fp").value,sum:+$("fs").value||0,co:+$("fc").value,st:sel,note:$("fo").value,due:$("fd").value,email:$("fe").value};
@@ -135,8 +136,7 @@ document.addEventListener("click",function(ev){
 $("q").oninput=function(){D.q=this.value;list()};
 $("sort").onchange=function(){D.sort=this.value;list()};
 $("sh").addEventListener("click",function(e){if(e.target.id==="sh")close_()});
-document.addEventListener("gesturestart",function(e){e.preventDefault()});
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js?v=3").catch(function(){})}
 all();
 </script>
 </body>

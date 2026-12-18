@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="nx">
 <head>
 <meta charset="utf-8">
 <title>CRM</title>
@@ -208,6 +208,30 @@ svg.ch text{fill:var(--mu);font-size:11px;text-anchor:middle}
 .pgb{height:8px;border-radius:4px;background:var(--ln);margin-top:8px;overflow:hidden}
 .pgb i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:4px}
 .tabs button{font-size:clamp(8px,2.3vw,10px);min-width:0;padding-left:1px;padding-right:1px;overflow:hidden;white-space:nowrap;letter-spacing:-.02em}.tabs svg.ic{width:22px;height:22px;flex:none}.seg.s5 button{font-size:13px;padding:9px 0}
+
+html.nx{--bg:#06141d;--card:#0b1f2b;--tx:#fff;--mu:#a8bcc6;--ln:rgba(255,176,32,.26);--ac:#ffb020;--hd:#040d14;color-scheme:dark;background:#040d14}
+html.nx body{background:transparent;font-family:Montserrat,-apple-system,system-ui,sans-serif}
+html.nx body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:0;z-index:-1;background:radial-gradient(120% 60% at 85% 0%,#10404b 0%,#082230 42%,#040d14 100%)}
+html.nx header{background:linear-gradient(180deg,#040d14,rgba(4,13,20,.92));border-bottom:1px solid rgba(255,176,32,.2)}
+html.nx .c,html.nx .bx,html.nx .tile,html.nx .q,html.nx .ev,html.nx .cd,html.nx .seg,html.nx .chip{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),#0a1d29;border-color:rgba(255,176,32,.3);box-shadow:0 0 18px rgba(255,150,20,.10),inset 0 1px 0 rgba(255,255,255,.08)}
+html.nx .c,html.nx .bx{border-radius:22px}
+html.nx .chip.on,html.nx .seg button.on,html.nx .cd.sel{background:linear-gradient(145deg,#ffb020,#ff8a00);color:#1a1204;border-color:#ffb020;box-shadow:0 0 16px rgba(255,150,20,.5)}
+html.nx .seg button.on{box-shadow:0 0 14px rgba(255,150,20,.45)}
+html.nx .cd.td{border-color:#ffb020}
+html.nx .tile[style*="--tx"]{background:linear-gradient(145deg,rgba(255,176,32,.22),rgba(255,176,32,.08)),#0a1d29!important;color:#ffb020!important;border-color:#ffb020!important;box-shadow:0 0 18px rgba(255,150,20,.35)}
+html.nx .tile{border-radius:20px}
+html.nx .nm{font-weight:800;letter-spacing:-.3px}
+html.nx h1,html.nx .bx h3,html.nx .hd2{font-weight:800}
+html.nx .btn{background:linear-gradient(145deg,#ffb020,#ff8a00);color:#1a1204;box-shadow:0 0 18px rgba(255,150,20,.4)}
+html.nx .btn.g{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,176,32,.35);box-shadow:none}
+html.nx .btn.d{background:none;color:#ff6b6b;box-shadow:none}
+html.nx .fab{background:linear-gradient(145deg,#ffb020,#ff8a00);color:#1a1204;box-shadow:0 0 26px rgba(255,150,20,.6)}
+html.nx .tabs{background:linear-gradient(180deg,rgba(6,20,30,.82),rgba(4,12,18,.97));border-top:1px solid rgba(255,176,32,.28);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.nx .tabs button.on svg{filter:drop-shadow(0 0 6px rgba(255,176,32,.75))}
+html.nx .pn{border-top:1px solid rgba(255,176,32,.3)}
+html.nx .act a{background:rgba(255,255,255,.06);border-color:rgba(255,176,32,.35)}
+html.nx .sw input:checked{background:#ffb020}
+html.nx .in{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
 </style>
 </head>
 <body>
@@ -271,7 +295,7 @@ function money(n){n=Math.round(Number(n)||0);return(n<0?'-':'')+'$'+Math.abs(n).
 function uid(){return Date.now()*1000+Math.floor(Math.random()*1000)}
 function rgba(h,a){var n=parseInt(h.slice(1),16);return'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
 function stg(k){for(var i=0;i<STG.length;i++)if(STG[i].k===k)return STG[i];return null}
-var DEFSET={pay:1,cost:1,tasks:1,src:0,iconOnly:1,brands:0,city:'',docs:1,fin:0,tax:13,nEst:1000,nInv:1000,extras:1,empOn:1,otH:44,otM:1.5,vac:4,cpp:0,ei:0,itax:0,bur:0};
+var DEFSET={pay:1,cost:1,tasks:1,src:0,iconOnly:1,brands:0,city:'',docs:1,fin:0,tax:13,nEst:1000,nInv:1000,extras:1,empOn:1,neon:1,otH:44,otM:1.5,vac:4,cpp:0,ei:0,itax:0,bur:0};
 
 function demo(){
  var t=today(),now=Date.now();
@@ -453,12 +477,12 @@ function vSet(){
  var h='<div class="bx"><h3>Компании</h3><div class="hint">Название и цвет. Цвет показывается в календаре и на карточках.</div>';
  D.cos.forEach(function(c){h+='<div class="cr"><input class="in" data-cn="'+c.id+'" value="'+esc(c.name)+'"><input type="color" data-cc="'+c.id+'" value="'+c.color+'"><button class="chip" data-act="codel" data-id="'+c.id+'" style="color:#ef4444">Удалить</button></div><div class="row" style="padding:0 0 4px"><label class="chip" for="lg'+c.id+'" style="font-size:14px">+ Фото</label><input type="file" accept="image/*" id="lg'+c.id+'" data-lg="'+c.id+'" style="display:none">'+(c.logo?'<button class="chip ico" style="margin-right:6px;'+(c.icon==='custom'?'border:2px solid '+c.color:'')+'" data-act="coicon" data-id="'+c.id+'" data-k="custom">'+ib('custom',c.color,true,c.logo)+'</button>':'')+ICK2.map(function(k){return'<button class="chip ico" style="margin-right:6px;'+(c.icon===k?'border:2px solid '+c.color:'')+'" data-act="coicon" data-id="'+c.id+'" data-k="'+k+'">'+ib(k,c.color,true)+'</button>'}).join('')+'</div><textarea class="in" data-ci="'+c.id+'" rows="2" placeholder="Реквизиты для PDF: адрес, телефон, email, HST №" style="font-size:14px">'+esc(c.info||'')+'</textarea><div class="err" id="ce'+c.id+'" style="min-height:0"></div>'});
  h+='<div class="cr" style="margin-top:6px"><input class="in" id="newco" placeholder="Новая компания"><label class="chip" for="newlg" style="margin-left:8px;flex:none">'+(NL?ib('custom','#888',true,NL):'+ Логотип')+'</label><input type="file" accept="image/*" id="newlg" style="display:none"></div><div class="hint">Логотип или фото можно выбрать сразу. Картинка обрежется по краям и станет квадратной иконкой.</div><button class="btn g" style="margin-top:2px" data-act="coadd">Добавить компанию</button></div>';
- var T=[['empOn','Работники и табель','Вкладка «Работники»: смены, зарплата, расходы на рабочих по объектам'],['iconOnly','Иконки вместо названий','Компании показываются иконкой и цветом, без текста'],['pay','Оплаты и платежи','Платежи клиента: сумма, дата, способ. Остаток считается сам'],['cost','Расходы и прибыль','Закупки, чеки, поставщики. Прибыль по каждому объекту'],['extras','Extra работы','Дополнительные работы к договору. Суммы добавляются к договору и прибыли'],['docs','Сметы и счета','Документы с HST, подписью и PDF. Неоплаченные счета в сводке'],['tasks','Задачи по клиентам','Список дел с датой внутри карточки клиента'],['src','Источник заявки','Откуда пришёл клиент: Google, рекомендация и т. д.']];
+ var T=[['neon','Тёмный стиль с янтарным свечением','Новый внешний вид. Выключите, чтобы вернуть прежний'],['empOn','Работники и табель','Вкладка «Работники»: смены, зарплата, расходы на рабочих по объектам'],['iconOnly','Иконки вместо названий','Компании показываются иконкой и цветом, без текста'],['pay','Оплаты и платежи','Платежи клиента: сумма, дата, способ. Остаток считается сам'],['cost','Расходы и прибыль','Закупки, чеки, поставщики. Прибыль по каждому объекту'],['extras','Extra работы','Дополнительные работы к договору. Суммы добавляются к договору и прибыли'],['docs','Сметы и счета','Документы с HST, подписью и PDF. Неоплаченные счета в сводке'],['tasks','Задачи по клиентам','Список дел с датой внутри карточки клиента'],['src','Источник заявки','Откуда пришёл клиент: Google, рекомендация и т. д.']];
  h+='<div class="bx"><h3>Функции</h3><div class="hint">Включайте только то, что нужно.</div>'+T.map(function(x){return'<label class="sw"><div>'+x[1]+'<small>'+x[2]+'</small></div><input type="checkbox" data-tg="'+x[0]+'" '+(D.set[x[0]]?'checked':'')+'></label>'}).join('')+'</div>';
  h+='<div class="bx"><h3>Налог для смет и счетов</h3><div class="hint">Ставка HST по умолчанию. В каждом документе её можно изменить. Реквизиты компании для PDF вписываются в блоке «Компании».</div><input class="in" id="settax" type="number" inputmode="decimal" placeholder="13" value="'+esc(D.set.tax)+'"></div>';
  h+='<div class="bx"><h3>Карта</h3><div class="hint">Город добавляется к адресам без города, чтобы метки ставились точнее.</div><input class="in" id="setcity" placeholder="Например: Toronto, ON" value="'+esc(D.set.city||'')+'"></div>';
  h+='<div class="bx"><h3>Зарплата (Онтарио)</h3><div class="hint">Параметры для расчёта overtime, отпускных и удержаний. Для Employee. У Subcontractor считаются только часы × ставка.</div>'+[['otH','Overtime после, часов в неделю','44'],['otM','Множитель overtime','1.5'],['vac','Отпускные, % (до 5 лет стажа; от 5 лет автоматически 6%)','4'],['cpp','CPP, % удержание с работника','0'],['ei','EI, % удержание с работника','0'],['itax','Подоходный налог, % удержание','0'],['bur','Взносы работодателя, % сверху (учитываются в стоимости проекта)','0']].map(function(x){return'<label class="lb">'+x[1]+'</label><input class="in" type="number" inputmode="decimal" data-sp="'+x[0]+'" placeholder="'+x[2]+'" value="'+esc(D.set[x[0]])+'">'}).join('')+'<div class="hint" style="margin-top:10px">Это оценка, а не бухгалтерский расчёт. Ставки CPP, EI и подоходного налога меняются каждый год: впишите их по таблицам CRA или спросите бухгалтера (по умолчанию 0). Праздничные дни, усреднение overtime, отчёты PD7A и T4 в CRM не ведутся.</div></div>';
- h+='<div class="bx"><h3>Данные</h3><button class="btn g" style="margin-top:0" data-act="backup">Резервная копия</button><div class="hint">Клиенты, расходы, сметы, счета, подписи, задачи, работники, смены и выплаты. Фото, чеки и файлы в копию не входят, они хранятся на этом телефоне.</div><div class="hint">Версия 22 · клиентов: '+D.cl.length+'</div></div>';
+ h+='<div class="bx"><h3>Данные</h3><button class="btn g" style="margin-top:0" data-act="backup">Резервная копия</button><div class="hint">Клиенты, расходы, сметы, счета, подписи, задачи, работники, смены и выплаты. Фото, чеки и файлы в копию не входят, они хранятся на этом телефоне.</div><div class="hint">Версия 23 · клиентов: '+D.cl.length+'</div></div>';
  return h;
 }
 
@@ -1224,8 +1248,10 @@ function expRun(k,f){
  }catch(e){var vb2=$('vb');if(vb2)vb2.textContent='Не удалось создать файл'}
 }
 function labNote(F){var l=labOf(F);if(!(l>0))return'';var i=labInfo(F);return'<div class="hint" style="margin:6px 0 0;color:#0ea5e9">Рабочие по табелю: '+hh(i.h)+' ч · '+m2(l)+' ('+esc(i.n.join(', '))+'). Уже входят в расходы автоматически; те же часы вручную в «Рабочие» вносить не нужно.</div>'}
+try{if(!/jsdom/i.test(navigator.userAgent)){var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap';document.head.appendChild(fl)}}catch(e){}
 var VIEWS={emp:vEmp,cl:vCl,cal:vCal,map:vMap,sum:vSum,set:vSet},AFTER={cl:aCl,map:aMap};
 function render(){
+ document.documentElement.classList.toggle('nx',!!D.set.neon);
  if(S.tab==='emp'&&!D.set.empOn)S.tab='cl';
  $('hd').innerHTML=LOGO;
  var y=window.scrollY;
@@ -1495,7 +1521,7 @@ document.addEventListener('change',function(ev){
  else if(t.id==='ecl'&&EM){var c=clOf(+t.value);if(c){$('ec').value=c.co}}
 });
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist()}catch(e){}}
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js?v=22').catch(function(){})}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js?v=23').catch(function(){})}
 render();
 </script>
 </body>

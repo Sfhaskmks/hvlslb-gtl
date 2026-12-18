@@ -2,12 +2,12 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Моя CRM</title>
+<title>PRO Holdings inc</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="CRM">
+<meta name="apple-mobile-web-app-title" content="PRO Holdings inc">
 <meta name="theme-color" content="#111827">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
 :root{--bg:#f2f3f7;--card:#fff;--tx:#12151c;--mu:#6b7280;--ln:#e4e6ec;--ac:#2563eb;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0d0f14;--card:#181b22;--tx:#f2f4f8;--mu:#9aa1ae;--ln:#272b34;--ac:#6b9bff}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,sans-serif;padding:0 0 110px;overscroll-behavior-y:none;-webkit-touch-callout:none;touch-action:manipulation}.in,textarea,input{-webkit-user-select:text;user-select:text}.c,.chip,.tile,.btn,.fab{transition:transform .1s}.c:active,.chip:active,.tile:active,.btn:active,.fab:active{transform:scale(.97)}
+html{background:var(--bg);-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--tx);font:16px -apple-system,system-ui,sans-serif;padding:0 0 110px;overscroll-behavior-y:none;}.pn,.pn *,.q{-webkit-user-select:text;user-select:text}.c,.chip,.tile,.btn,.fab{transition:transform .1s}.c:active,.chip:active,.tile:active,.btn:active,.fab:active{transform:scale(.97)}
 header{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;background:#111827;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 12px}
 h1{margin:0;font-size:24px;font-weight:700;color:#fff}
 .row{display:flex;overflow-x:auto;padding:8px 16px;-webkit-overflow-scrolling:touch}
@@ -36,8 +36,8 @@ h1{margin:0;font-size:24px;font-weight:700;color:#fff}
 .act a:last-child{margin-right:0}
 .due{font-size:13px;margin-top:6px;font-weight:500}
 .fab{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:34px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.sh{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:5}.sh.on{display:flex;animation:fd .2s}@keyframes fd{from{opacity:0}to{opacity:1}}
-.pn{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto;-webkit-overflow-scrolling:touch}.sh.on .pn{animation:su .28s cubic-bezier(.2,.8,.2,1)}@keyframes su{from{transform:translateY(60%)}to{transform:none}}
+.sh{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:5}.sh.on{display:flex}
+.pn{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto;-webkit-overflow-scrolling:touch}
 .pn h2{margin:0 0 10px}
 .in{width:100%;margin:5px 0;padding:12px;font-size:16px;font-family:inherit;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx)}
 .stg{display:flex;flex-wrap:wrap;margin:6px -4px}
@@ -54,18 +54,19 @@ h1{margin:0;font-size:24px;font-weight:700;color:#fff}
 <div style="display:flex;margin:6px 16px"><input class="q" id="q" placeholder="Поиск клиента" style="margin:0;flex:1;width:auto"><select class="q" id="sort" style="margin:0 0 0 8px;width:auto"><option value="new">Новые</option><option value="sum">По сумме</option><option value="name">По имени</option><option value="due">По дате</option></select></div>
 <div class="sum" id="sum"></div>
 <div id="list"></div>
-<div class="sum" style="text-align:center;margin-top:20px">версия 3</div>
+<div class="sum" style="text-align:center;margin-top:20px">версия 4</div>
 <button class="fab" id="add" aria-label="Добавить">+</button>
 <div class="sh" id="sh"><div class="pn" id="pn"></div></div>
 <script>
-var ST=["Новый","Переговоры","Оплата","Закрыт","Отказ"],COL=["#3b82f6","#f59e0b","#8b5cf6","#22c55e","#ef4444"];
+var V=2,ST=["Новый","Переговоры","Чертежи","Estimate","Оплата","Закрыт","Отказ"],COL=["#3b82f6","#f59e0b","#06b6d4","#ec4899","#8b5cf6","#22c55e","#ef4444"];
+function mig(l){l.forEach(function(c){if(c.st>=2)c.st+=2})}
 var D={cos:[{id:1,name:"Компания А"},{id:2,name:"Компания Б"}],cl:[
 {id:1,co:1,name:"John Smith",phone:"+1 416 555-0142",note:"Просил КП до пятницы",st:1,sum:15000,due:""},
 {id:2,co:1,name:"Maple Trade Inc.",phone:"+1 604 555-0188",note:"",st:0,sum:8000,due:""},
-{id:3,co:2,name:"Marie Tremblay",phone:"+1 514 555-0123",note:"Ждём оплату",st:2,sum:4500,due:""},
-{id:4,co:2,name:"Northern Roofing",phone:"+1 403 555-0166",note:"Договор подписан",st:3,sum:22000,due:""}],cur:0,f:-1,q:"",sort:"new"};
-try{var s0=localStorage.getItem("crm2");if(s0){var o0=JSON.parse(s0);if(o0&&o0.cos&&o0.cl){D.cos=o0.cos;D.cl=o0.cl}}}catch(e){}
-function save(){try{localStorage.setItem("crm2",JSON.stringify({cos:D.cos,cl:D.cl}))}catch(e){}}
+{id:3,co:2,name:"Marie Tremblay",phone:"+1 514 555-0123",note:"Ждём оплату",st:4,sum:4500,due:""},
+{id:4,co:2,name:"Northern Roofing",phone:"+1 403 555-0166",note:"Договор подписан",st:5,sum:22000,due:""}],cur:0,f:-1,q:"",sort:"new"};
+try{var s0=localStorage.getItem("crm2");if(s0){var o0=JSON.parse(s0);if(o0&&o0.cos&&o0.cl){D.cos=o0.cos;D.cl=o0.cl;if(o0.v!==V){mig(D.cl);save()}}}}catch(e){}
+function save(){try{localStorage.setItem("crm2",JSON.stringify({v:V,cos:D.cos,cl:D.cl}))}catch(e){}}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fm(n){return "$"+Math.round(Number(n)||0).toLocaleString("en-CA")+" CAD"}
@@ -82,17 +83,17 @@ function renderTop(){
 function list(){
  var q=D.q.toLowerCase(),L=base().filter(function(c){return(D.f<0||c.st===D.f)&&(!q||(c.name+" "+c.phone+" "+c.note).toLowerCase().indexOf(q)>-1)});
  L=L.slice();if(D.sort==="sum")L.sort(function(a,b){return(Number(b.sum)||0)-(Number(a.sum)||0)});else if(D.sort==="name")L.sort(function(a,b){return a.name.localeCompare(b.name)});else if(D.sort==="due")L.sort(function(a,b){return(a.due||"9999")>(b.due||"9999")?1:-1});
- var t=today(),nOd=L.filter(function(c){return c.due&&c.due<t&&c.st<3}).length;
+ var t=today(),nOd=L.filter(function(c){return c.due&&c.due<t&&c.st<5}).length;
  $("sum").innerHTML=L.length+" клиентов · "+fm(L.reduce(function(a,c){return a+(Number(c.sum)||0)},0))+(nOd?' · <span style="color:#ef4444">просрочено: '+nOd+'</span>':"");
  $("list").innerHTML=L.length?L.map(function(c){
-  var col=COL[c.st],ph=c.phone.replace(/[^+\d]/g,""),od=c.due&&c.due<t&&c.st<3;
+  var col=COL[c.st],ph=c.phone.replace(/[^+\d]/g,""),od=c.due&&c.due<t&&c.st<5;
   return'<div class="c" data-id="'+c.id+'" style="border-left-color:'+col+';background:linear-gradient(90deg,'+rgba(col,.14)+',transparent 70%),var(--card)"><div class="top"><div><div class="nm">'+esc(c.name)+'</div><div class="sub">'+esc(coName(c.co))+' · '+fm(c.sum)+'</div></div><span class="bd" style="background:'+rgba(col,.2)+';color:'+col+'">'+ST[c.st]+'</span></div>'+
   (c.note?'<div class="sub" style="color:var(--tx)">'+esc(c.note)+'</div>':"")+
   (c.due?'<div class="due" style="color:'+(od?"#ef4444":"var(--mu)")+'">'+(od?"Просрочено: ":"Связаться: ")+esc(c.due)+'</div>':"")+
   ((ph||c.email)?'<div class="act">'+(ph?'<a href="tel:'+ph+'">Позвонить</a><a href="sms:'+ph+'">Сообщение</a>':"")+(c.email?'<a href="mailto:'+esc(c.email)+'">Email</a>':"")+'</div>':"")+'</div>'}).join(""):'<div class="emp">Пока пусто. Нажмите +</div>';
 }
 function all(){renderTop();list()}
-function open_(h){$("pn").onclick=null;$("pn").innerHTML=h;$("sh").classList.add("on")}
+function open_(h){$("pn").onclick=null;$("pn").innerHTML=h;$("sh").classList.add("on");var xs=$("pn").querySelectorAll("input,textarea");for(var i=0;i<xs.length;i++){if(xs[i].type!=="date")xs[i].addEventListener("click",function(){if(document.activeElement!==this)this.focus()})}}
 function close_(){$("sh").classList.remove("on")}
 function form(c){
  var e=!!c,F=c||{co:D.cur||D.cos[0].id,name:"",phone:"",email:"",note:"",st:0,sum:"",due:""},sel=F.st;
@@ -120,9 +121,9 @@ function manageCos(){
 }
 function backup(){
  open_('<h2>Резервная копия</h2><p class="sub">Скопируйте текст и сохраните в Заметки. Чтобы восстановить, вставьте текст сюда и нажмите «Восстановить».</p><textarea class="in" id="bt" rows="8"></textarea><button class="btn" id="cp">Скопировать</button><button class="btn g" id="rs">Восстановить</button><button class="btn g" id="cx">Закрыть</button>');
- $("bt").value=JSON.stringify({cos:D.cos,cl:D.cl});
+ $("bt").value=JSON.stringify({v:V,cos:D.cos,cl:D.cl});
  $("cp").onclick=function(){var t=$("bt"),ok=false;t.focus();t.select();t.setSelectionRange(0,999999);try{ok=document.execCommand("copy")}catch(e){}$("cp").textContent=ok?"Скопировано":"Текст выделен, нажмите «Скопировать» в меню iPhone"};
- $("rs").onclick=function(){try{var o=JSON.parse($("bt").value);if(!o.cos||!o.cl)throw 0;D.cos=o.cos;D.cl=o.cl;D.cur=0;D.f=-1;save();close_();all()}catch(e){$("rs").textContent="Неверный текст"}};
+ $("rs").onclick=function(){try{var o=JSON.parse($("bt").value);if(!o.cos||!o.cl)throw 0;if(o.v!==V)mig(o.cl);D.cos=o.cos;D.cl=o.cl;D.cur=0;D.f=-1;save();close_();all()}catch(e){$("rs").textContent="Неверный текст"}};
  $("cx").onclick=close_;
 }
 document.addEventListener("click",function(ev){
@@ -136,7 +137,7 @@ document.addEventListener("click",function(ev){
 $("q").oninput=function(){D.q=this.value;list()};
 $("sort").onchange=function(){D.sort=this.value;list()};
 $("sh").addEventListener("click",function(e){if(e.target.id==="sh")close_()});
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js?v=3").catch(function(){})}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js?v=4").catch(function(){})}
 all();
 </script>
 </body>

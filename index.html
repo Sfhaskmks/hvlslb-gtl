@@ -144,6 +144,15 @@ svg.ch text{fill:var(--mu);font-size:11px;text-anchor:middle}
 .trres{margin-top:12px;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;font-size:19px;line-height:1.4;overflow-wrap:anywhere}
 .trbar2{display:flex;margin-top:6px}.trbar2 button{flex:1;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 4px;margin-right:6px;font-size:14px}.trbar2 button:last-child{margin-right:0}
 .trhi{padding:10px 0;border-top:1px solid var(--ln)}.trhi b{display:block;font-size:15px}.trhi span{color:var(--mu);font-size:14px}
+.seg2 button{padding:6px 8px!important;font-size:13px!important}
+.calc{flex:1;min-height:0;background:#000;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 14px calc(18px + env(safe-area-inset-bottom,0px))}
+.cht{display:flex;justify-content:flex-end;padding:4px 4px 0}.cht button{border:1px solid #333;background:#1c1c1e;color:#ff9f0a;border-radius:16px;padding:6px 12px;margin-left:8px;font-size:14px}
+.cdisp{color:#fff;text-align:right;font-weight:300;padding:0 10px 12px;white-space:nowrap;overflow:hidden;line-height:1.1;min-height:96px;display:flex;align-items:flex-end;justify-content:flex-end}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;justify-content:space-between}
+.cb{border:0;border-radius:999px;font-size:34px;color:#fff;display:flex;align-items:center;justify-content:center;padding:0;font-family:-apple-system,system-ui,sans-serif;width:100%;height:100%}
+.cb.n{background:#333}.cb.f{background:#a5a5a5;color:#000}.cb.o{background:#ff9f0a;font-size:42px}
+.cb.o.cact{background:#fff;color:#ff9f0a}.cb:active{filter:brightness(1.5)}
+.cb.z{grid-column:span 2;justify-content:flex-start;padding-left:30px}
 #ai .ah{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:var(--card);border-bottom:1px solid var(--ln)}
 #ai .am{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 14px}
 .ai-m{max-width:88%;padding:10px 13px;border-radius:16px;margin-bottom:10px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
@@ -446,7 +455,7 @@ function vSet(){
  h+='<div class="bx"><h3>Функции</h3><div class="hint">Включайте только то, что нужно.</div>'+T.map(function(x){return'<label class="sw"><div>'+x[1]+'<small>'+x[2]+'</small></div><input type="checkbox" data-tg="'+x[0]+'" '+(D.set[x[0]]?'checked':'')+'></label>'}).join('')+'</div>';
  h+='<div class="bx"><h3>Налог для смет и счетов</h3><div class="hint">Ставка HST по умолчанию. В каждом документе её можно изменить. Реквизиты компании для PDF вписываются в блоке «Компании».</div><input class="in" id="settax" type="number" inputmode="decimal" placeholder="13" value="'+esc(D.set.tax)+'"></div>';
  h+='<div class="bx"><h3>Карта</h3><div class="hint">Город добавляется к адресам без города, чтобы метки ставились точнее.</div><input class="in" id="setcity" placeholder="Например: Toronto, ON" value="'+esc(D.set.city||'')+'"></div>';
- h+='<div class="bx"><h3>Данные</h3><button class="btn g" style="margin-top:0" data-act="backup">Резервная копия</button><div class="hint">Клиенты, расходы, сметы, счета, подписи и задачи. Фото, чеки и файлы в копию не входят, они хранятся на этом телефоне.</div><div class="hint">Версия 16 · клиентов: '+D.cl.length+'</div></div>';
+ h+='<div class="bx"><h3>Данные</h3><button class="btn g" style="margin-top:0" data-act="backup">Резервная копия</button><div class="hint">Клиенты, расходы, сметы, счета, подписи и задачи. Фото, чеки и файлы в копию не входят, они хранятся на этом телефоне.</div><div class="hint">Версия 17 · клиентов: '+D.cl.length+'</div></div>';
  return h;
 }
 
@@ -754,12 +763,43 @@ function aiRender(){
  var m=$('aimsg');if(!m)return;
  m.innerHTML=AIH.length?AIH.map(function(x){return'<div class="ai-m '+(x.u?'u':'a')+'">'+(x.u?esc(x.t):x.h)+'</div>'}).join(''):'<div class="ai-m a">Привет! Я отвечаю по данным вашей CRM: визиты, прибыль, счета, клиенты. Спросите или выберите ниже.</div>';
  m.scrollTop=m.scrollHeight}
+
+var CS={cur:'0',prev:null,op:null,fresh:true,lastOp:null,lastVal:null,err:false};
+function cNum(){return parseFloat(CS.cur)||0}
+function cFix(x){return parseFloat(x.toPrecision(12))}
+function cStr(x){if(!isFinite(x))return'Ошибка';x=cFix(x);var a=Math.abs(x);if(a!==0&&(a>=1e9||a<1e-6))return x.toExponential(4).replace(/\.?0+e/,'e');var t=String(parseFloat(x.toPrecision(9)));return t}
+function cApply(a,o,b){return o==='+'?a+b:o==='-'?a-b:o==='*'?a*b:(b===0?NaN:a/b)}
+function cFmt(t){if(t==='Ошибка'||/e/.test(t))return t;var neg=t[0]==='-';if(neg)t=t.slice(1);var pt=t.split('.'),i=pt[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return(neg?'-':'')+i+(pt.length>1?'.'+pt[1]:'')}
+function calcView(){
+ var K=[['AC','f'],['±','f'],['%','f'],['÷','o','/'],['7','n'],['8','n'],['9','n'],['×','o','*'],['4','n'],['5','n'],['6','n'],['−','o','-'],['1','n'],['2','n'],['3','n'],['+','o','+'],['0','n z'],[',','n','.'],['=','o','=']];
+ $('abody').innerHTML='<div class="calc"><div class="cht"><button data-act="cb" data-k="hst+">+ HST</button><button data-act="cb" data-k="hst-">− HST</button></div><div class="cdisp" id="cdisp">0</div><div class="cgrid">'+K.map(function(b){return'<button class="cb '+b[1]+'" data-act="cb" data-k="'+(b[2]||b[0])+'" data-o="'+(b[1]==='o'&&b[2]!=='='?b[2]:'')+'"><span>'+b[0]+'</span></button>'}).join('')+'</div></div>';calcSize();calcPaint()}
+function calcSize(){var ab=$('abody'),g=document.querySelector('.cgrid');if(!ab||!g)return;var W=ab.clientWidth-28,H=ab.clientHeight-8-18-44-110-8,sz=Math.floor(Math.max(48,Math.min((W-36)/4,(H-48)/5)));g.style.gridTemplateColumns='repeat(4,'+sz+'px)';g.style.gridAutoRows=sz+'px'}
+function calcPaint(){
+ var d=$('cdisp');if(!d)return;var t=CS.err?'Ошибка':cFmt(CS.cur);d.textContent=t;var n=t.length;d.style.fontSize=(n<=6?88:n===7?76:n===8?66:n===9?58:48)+'px';
+ var ac=document.querySelector('.cb[data-k="AC"] span');if(ac)ac.textContent=(CS.cur!=='0'&&!CS.err&&!CS.fresh)?'C':'AC';
+ [].forEach.call(document.querySelectorAll('.cb.o'),function(b){b.classList.toggle('cact',!!CS.op&&CS.fresh&&b.dataset.o===CS.op)})}
+function calcKey(k){
+ if(CS.err&&k!=='AC'){CS.err=false;CS.cur='0';CS.prev=null;CS.op=null;CS.fresh=true}
+ if(/^[0-9]$/.test(k)||k==='.'){
+  if(CS.fresh){CS.cur=k==='.'?'0.':k;CS.fresh=false}
+  else{if(k==='.'&&CS.cur.indexOf('.')>-1)return;if(CS.cur.replace(/[-.]/g,'').length>=9)return;CS.cur=(CS.cur==='0'&&k!=='.')?k:CS.cur+k}
+ }else if(k==='AC'){var clearEntry=(CS.cur!=='0'&&!CS.fresh);if(clearEntry){CS.cur='0';CS.fresh=true}else{CS={cur:'0',prev:null,op:null,fresh:true,lastOp:null,lastVal:null,err:false}}}
+ else if(k==='±'){CS.cur=CS.cur[0]==='-'?CS.cur.slice(1):(CS.cur==='0'?'0':'-'+CS.cur)}
+ else if(k==='%'){var v=cNum();CS.cur=cStr((CS.op==='+'||CS.op==='-')&&CS.prev!==null?CS.prev*v/100:v/100);CS.fresh=true}
+ else if(k==='hst+'||k==='hst-'){var r=1+(+D.set.tax||0)/100;CS.cur=cStr(cFix(k==='hst+'?cNum()*r:cNum()/r));CS.fresh=true}
+ else if(k==='='){
+  if(CS.op){var b=cNum(),res=cApply(CS.prev,CS.op,b);CS.lastOp=CS.op;CS.lastVal=b;CS.op=null;CS.prev=null;if(!isFinite(res)){CS.err=true}else CS.cur=cStr(res);CS.fresh=true}
+  else if(CS.lastOp){var res2=cApply(cNum(),CS.lastOp,CS.lastVal);if(!isFinite(res2)){CS.err=true}else CS.cur=cStr(res2);CS.fresh=true}
+ }else{ // + - * /
+  if(CS.op&&!CS.fresh){var res3=cApply(CS.prev,CS.op,cNum());if(!isFinite(res3)){CS.err=true;CS.op=null;calcPaint();return}CS.prev=cFix(res3);CS.cur=cStr(res3)}else CS.prev=cNum();
+  CS.op=k;CS.fresh=true;CS.lastOp=null}
+ calcPaint()}
 var TL=[['ru','Русский'],['en','English'],['uk','Українська'],['fr','Français'],['es','Español'],['pl','Polski'],['de','Deutsch'],['pt','Português'],['it','Italiano'],['zh-CN','中文']];
 var TS={mode:'ai',from:'auto',to:'en',tok:0,cache:{},dt:0,last:'',det:''};
 function tlName(c){for(var i=0;i<TL.length;i++)if(TL[i][0]===c||TL[i][0].split('-')[0]===c)return TL[i][1];return c}
 function aiOpen(){
- $('ai').innerHTML='<div class="ah"><button class="lk" data-act="aiclose">Закрыть</button><div class="seg2"><button data-act="aimode" data-k="ai" class="'+(TS.mode==='ai'?'on':'')+'">Помощник</button><button data-act="aimode" data-k="tr" class="'+(TS.mode==='tr'?'on':'')+'">Переводчик</button></div><span style="width:56px"></span></div><div id="abody"></div>';
- $('ai').classList.add('on');TS.mode==='tr'?trView():aiChat()}
+ $('ai').innerHTML='<div class="ah"><button class="lk" data-act="aiclose">Закрыть</button><div class="seg2"><button data-act="aimode" data-k="ai" class="'+(TS.mode==='ai'?'on':'')+'">Помощник</button><button data-act="aimode" data-k="tr" class="'+(TS.mode==='tr'?'on':'')+'">Перевод</button><button data-act="aimode" data-k="calc" class="'+(TS.mode==='calc'?'on':'')+'">Калькулятор</button></div></div><div id="abody"></div>';
+ $('ai').classList.add('on');TS.mode==='tr'?trView():(TS.mode==='calc'?calcView():aiChat())}
 function aiChat(){
  $('abody').innerHTML='<div class="am" id="aimsg"></div><div class="aq">'+['К кому завтра ехать?','Что сегодня?','Неоплаченные счета','Прибыль за месяц','Задачи'].map(function(q){return'<button data-act="aiq" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'<button data-act="aiclr">Очистить чат</button></div><div class="ai-in"><input id="aiq" placeholder="Спросите про клиентов, визиты, прибыль…" autocomplete="off"><button data-act="aisend">→</button></div>';aiRender()}
 function trOpts(auto,sel){return(auto?'<option value="auto"'+(sel==='auto'?' selected':'')+'>Авто</option>':'')+TL.map(function(l){return'<option value="'+l[0]+'"'+(sel===l[0]?' selected':'')+'>'+l[1]+'</option>'}).join('')}
@@ -998,6 +1038,7 @@ document.addEventListener('click',function(ev){
  else if(a==='aiclose'){$('ai').classList.remove('on');$('ai').innerHTML=''}
  else if(a==='aiclr'){AIH=[];aiRender()}
  else if(a==='aimode'){TS.mode=d.k;aiOpen()}
+ else if(a==='cb')calcKey(d.k);
  else if(a==='trgo'){clearTimeout(TS.dt);trRun()}
  else if(a==='trclr'){$('trin').value='';TS.tok++;$('trout').innerHTML='';$('trin').focus()}
  else if(a==='trsw'){var f0=TS.from==='auto'?(TS.det||'ru'):TS.from,t0=TS.to,ot=TS.last;TS.from=t0;TS.to=f0;trView();if(ot){$('trin').value=ot;trRun()}}
@@ -1043,7 +1084,7 @@ document.addEventListener('change',function(ev){
  else if(t.id==='ecl'&&EM){var c=clOf(+t.value);if(c){$('ec').value=c.co}}
 });
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist()}catch(e){}}
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js?v=16').catch(function(){})}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js?v=17').catch(function(){})}
 render();
 </script>
 </body>

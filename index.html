@@ -153,7 +153,16 @@ svg.ch text{fill:var(--mu);font-size:11px;text-anchor:middle}
 .cb.n{background:#333}.cb.f{background:#a5a5a5;color:#000}.cb.o{background:#ff9f0a;font-size:42px}
 .cb.o.cact{background:#fff;color:#ff9f0a}.cb:active{filter:brightness(1.5)}
 .cb.z{grid-column:span 2;justify-content:flex-start;padding-left:30px}
-#ai .ah{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:var(--card);border-bottom:1px solid var(--ln)}
+.ai-i{position:relative}.ai-i .ai-x{position:absolute;right:0;top:6px;width:26px;height:26px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:var(--mu);font-size:17px;line-height:1;padding:0 0 2px;display:flex;align-items:center;justify-content:center}.ai-i:has(.ai-x){padding-right:34px}
+
+.coin{border:0;background:none;padding:2px;margin:0;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:.92;-webkit-tap-highlight-color:transparent}.coin:active{transform:scale(.92)}
+.bbig{text-align:center;padding:18px 8px 6px}.bbig span{display:block;color:var(--mu);font-size:13px;font-weight:600;letter-spacing:.02em}.bbig b{display:block;font-size:38px;font-weight:800;margin:4px 0 2px;letter-spacing:-.01em}.bbig small{display:block;color:var(--mu);font-size:11.5px;line-height:1.35}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bt{background:rgba(127,127,127,.12);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}.bt span{display:block;color:var(--mu);font-size:11.5px;font-weight:600}.bt b{display:block;font-size:19px;margin-top:3px}
+.bl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--ln);font-size:14px}.bl>span{color:var(--mu)}.bl b{font-size:14.5px;text-align:right}
+.bb{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:8px;padding:6px 2px;font-size:13px}.bb span{color:var(--mu)}.bb i{display:block;height:8px;border-radius:5px}.bb b{font-size:13px}
+#ai .ax{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);width:34px;height:34px;border-radius:50%;border:0;background:rgba(127,127,127,.2);color:var(--tx);display:flex;align-items:center;justify-content:center;padding:0}
+#ai .ah .seg2 button{padding:6px 7px!important;font-size:12.5px!important;white-space:nowrap}
+#ai .ah{position:relative;display:flex;justify-content:center;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;background:var(--card);border-bottom:1px solid var(--ln)}
 #ai .am{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 14px}
 .ai-m{max-width:88%;padding:10px 13px;border-radius:16px;margin-bottom:10px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .ai-m.u{margin-left:auto;background:var(--ac);color:#fff;border-bottom-right-radius:4px}
@@ -489,7 +498,7 @@ function vSet(){
  h+='<div class="bx"><h3>Налог для смет и счетов</h3><div class="hint">Ставка HST по умолчанию. В каждом документе её можно изменить. Реквизиты компании для PDF вписываются в блоке «Компании».</div><input class="in" id="settax" type="number" inputmode="decimal" placeholder="13" value="'+esc(D.set.tax)+'"></div>';
  h+='<div class="bx"><h3>Карта</h3><div class="hint">Город добавляется к адресам без города, чтобы метки ставились точнее.</div><input class="in" id="setcity" placeholder="Например: Toronto, ON" value="'+esc(D.set.city||'')+'"></div>';
  h+='<div class="bx"><h3>Зарплата (Онтарио)</h3><div class="hint">Параметры для расчёта overtime, отпускных и удержаний. Для Employee. У Subcontractor считаются только часы × ставка.</div>'+[['otH','Overtime после, часов в неделю','44'],['otM','Множитель overtime','1.5'],['vac','Отпускные, % (до 5 лет стажа; от 5 лет автоматически 6%)','4'],['cpp','CPP, % удержание с работника','0'],['ei','EI, % удержание с работника','0'],['itax','Подоходный налог, % удержание','0'],['bur','Взносы работодателя, % сверху (учитываются в стоимости проекта)','0']].map(function(x){return'<label class="lb">'+x[1]+'</label><input class="in" type="number" inputmode="decimal" data-sp="'+x[0]+'" placeholder="'+x[2]+'" value="'+esc(D.set[x[0]])+'">'}).join('')+'<div class="hint" style="margin-top:10px">Это оценка, а не бухгалтерский расчёт. Ставки CPP, EI и подоходного налога меняются каждый год: впишите их по таблицам CRA или спросите бухгалтера (по умолчанию 0). Праздничные дни, усреднение overtime, отчёты PD7A и T4 в CRM не ведутся.</div></div>';
- h+='<div class="bx"><h3>Данные</h3><button class="btn g" style="margin-top:0" data-act="backup">Резервная копия</button><div class="hint">Клиенты, расходы, сметы, счета, подписи, задачи, работники, смены и выплаты. Фото, чеки и файлы в копию не входят, они хранятся на этом телефоне.</div><div class="hint">Версия 24 · клиентов: '+D.cl.length+'</div></div>';
+ h+='<div class="bx"><h3>Данные</h3><button class="btn g" style="margin-top:0" data-act="backup">Резервная копия</button><div class="hint">Клиенты, расходы, сметы, счета, подписи, задачи, работники, смены и выплаты. Фото, чеки и файлы в копию не входят, они хранятся на этом телефоне.</div><div class="hint">Версия 27 · клиентов: '+D.cl.length+'</div></div>';
  return h;
 }
 
@@ -729,51 +738,202 @@ function xtBox(){
  h+='<div class="two" style="margin-top:6px"><input class="in" id="xta" type="number" inputmode="decimal" placeholder="Сумма extra"><input class="in" id="xtd" type="date" value="'+today()+'"></div><input class="in" id="xtn" placeholder="Что за работа (например, окно в подвале)"><div class="err" id="xterr"></div><button class="btn g" data-act="xtadd" style="margin-top:2px">Добавить extra</button>';
  $('xtbox').innerHTML=h;
 }
-var AIP=null;
-function aiSegs(q){q=q.replace(/(\d)[\s\u00a0](?=\d{3}(?!\d))/g,'$1').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d),(\d)/g,'$1.$2');return q.split(/\s+и\s+|[;]|,|\s\+\s/)}
-function aiParse(q){
- var out=[];aiSegs(q).forEach(function(seg){
-  var nm=/(\d+(?:\.\d+)?)\s*(тыс[а-яё]*|к(?![а-яё])|k(?![a-z]))?/.exec(seg);if(!nm)return;var amt=parseFloat(nm[1]);if(nm[2])amt*=1000;if(!(amt>0))return;
-  var k=null,cat='oth',vendor='';
-  if(aiHas(seg,['extra','экстра','дополнит','допработ'])||/(^|\s)доп(\s|\.|$)/.test(seg))k='extra';
-  else if(aiHas(seg,['расход','потрат','затрат','закуп','купил','материал','рабоч','зарплат','бригад','оборудован','аренд','home depot','rona','хоум депо','рона']))k='exp';
-  else if(aiHas(seg,['оплат','заплат','получил','получено','депозит','предоплат','аванс','платеж','платёж']))k='pay';
-  if(!k)return;
-  if(k==='exp'){if(aiHas(seg,['материал','home depot','rona','хоум депо','рона','закуп','купил','лес','доск']))cat='mat';if(aiHas(seg,['рабоч','зарплат','бригад','субподряд']))cat='lab';if(aiHas(seg,['оборудован','аренд','инструмент']))cat='eq';if(/home depot|хоум депо/.test(seg))vendor='Home Depot';else if(/rona|рона/.test(seg))vendor='RONA'}
-  var method='Cash';if(aiHas(seg,['etransfer','e-transfer','интерак','перевод']))method='E-transfer';else if(aiHas(seg,['карт']))method='Card';else if(aiHas(seg,['чек ','cheque','check']))method='Cheque';else if(aiHas(seg,['нал','cash']))method='Cash';
-  out.push({k:k,amt:amt,cat:cat,vendor:vendor,method:method});
- });return out}
-function aiCmdHtml(c,items,date){
- return'Добавить в <b>'+esc(c.name)+'</b>'+(c.work?' · '+esc(c.work):'')+(date!==today()?' ('+aiLabel(date)+')':'')+':<br>'+items.map(function(it){return'• '+(it.k==='extra'?'Extra':it.k==='exp'?'Расход ('+catOf(it.cat).n+(it.vendor?', '+it.vendor:'')+')':'Оплата ('+it.method+')')+': <b>'+m2(it.amt)+'</b>'}).join('<br>')+'<br><button class="ai-b" data-act="aiyes">Подтвердить</button> <button class="ai-b" data-act="aino">Отмена</button>'}
-function aiCmd(q,found){
- var verbs=aiHas(q,['добав','внес','запиш','запис','создай','получил','оплатил','заплатил','потратил','купил','закупил','проведи']);
- var items=aiParse(q);
- if(!items.length&&AIP&&!AIP.c&&found.length)items=AIP.items;
- else if(!verbs&&!(AIP&&!AIP.c))return null;
- if(!items.length)return null;
- if(!found.length){AIP={items:items};return'В какой проект добавить? Напишите имя клиента или адрес, например «Afton».'}
- if(found.length>1){AIP={items:items};return'Нашёл несколько проектов. Уточните:'+found.slice(0,5).map(function(c){return'<div class="ai-i"><button class="ai-b" style="margin:0" data-act="aiq" data-q="'+esc(c.name+' '+(c.addr||''))+'">'+esc(c.name)+(c.work?' · '+esc(c.work):'')+(c.addr?' · '+esc(c.addr):'')+'</button></div>'}).join('')}
- var c=found[0],date=aiDate(q)||today();AIP={c:c.id,items:items,date:date};return aiCmdHtml(c,items,date)}
+var AIP=null,AIU=null;
+function aiNorm(q){return q.replace(/(\d)[\s\u00a0](?=\d{3}(?!\d))/g,'$1').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/(\d),(\d)/g,'$1.$2')}
+function aiSegs(q){return aiNorm(q).split(/\s+и\s+|;|,|\s\+\s|\s(?:а также|ещё|еще|потом|затем)\s/)}
+function aiClean(s){return s.replace(/\+?\d[\d\s().-]{8,}\d/g,' ').replace(/\d{1,2}:\d{2}/g,' ').replace(/\d{1,2}\s*(?:январ|феврал|март|апрел|мая|июн|июл|август|сентябр|октябр|ноябр|декабр)[а-яё]*/g,' ').replace(/\d{1,2}[.\/]\d{1,2}(?!\d)(?!\s*(?:к(?![а-яё])|k|тыс|\$|дол))/g,' ').replace(/\d+(?:\.\d+)?\s*(?:час|ч(?![а-яё])|дн|день|дня|дней|смен)[а-яё]*/g,' ').replace(/(?:в|к|на|с|до)\s*\d{1,2}\s*(?:утра|вечера|дня|часов)/g,' ')}
+function aiAmt(s){var m=/(\d+(?:\.\d+)?)\s*(тыс[а-яё]*|к(?![а-яё])|k(?![a-z])|млн|миллион[а-яё]*)?/.exec(aiClean(s));if(!m)return 0;var v=parseFloat(m[1]);if(m[2])v*=/^(млн|милл)/.test(m[2])?1000000:1000;return v>0?Math.round(v*100)/100:0}
+function aiMethod(s){if(aiHas(s,['etransfer','e-transfer','интерак','перевод','перевел']))return'E-transfer';if(aiHas(s,['карт','visa','master']))return'Card';if(aiHas(s,['чек ','чеком','cheque','check']))return'Cheque';return'Cash'}
+function aiKindOf(s){
+ if(aiHas(s,['extra','экстра','допработ','дополнит'])||/(^|\s)доп(\s|\.|$)/.test(s))return'extra';
+ if(/(^|\s)(я|мы)\s+(за|о)?плат/.test(s)||aiHas(s,['расход','потрат','затрат','закуп','купил','куплен','материал','рабочим','бригад','оборудован','аренд','home depot','rona','хоум депо','бензин','топлив','инструмент','субподряд','поставщик','доставк']))return'exp';
+ if(aiHas(s,['плат','получил','получено','депозит','предоплат','аванс','перевел','внес','закинул','скинул','задаток']))return'pay';
+ if(aiHas(s,['договор','контракт','стоимост','сумма проекта']))return'sum';
+ return null}
+function aiExpCat(s){if(aiHas(s,['рабоч','зарплат','бригад','субподряд']))return'lab';if(aiHas(s,['оборудован','аренд','инструмент']))return'eq';if(aiHas(s,['материал','home depot','rona','хоум депо','лес','доск','закуп','купил','куплен']))return'mat';return'oth'}
+var STGR=[['lost',/отказ|потерян/],['done',/закр|завершен|завершил|сдан|выполнен/],['talk',/переговор/],['visit',/осмотр/],['plans',/чертеж/],['est',/estimate|эстимейт|смет/],['call',/связат/],['pay',/оплат/],['new',/(^|\s)нов(ый|ые|ое|ую|ому|ых)(\s|$)/]];
+function aiStageOf(s){
+ var trig=/(перевед|перенес|перемест|смени|измени|поставь|переключ|сдвин|закро|закрыт|отказал|отказался)/.test(s)||/этап|стади/.test(s);
+ if(!trig||aiHas(s,['задач','визит','встреч','заметк']))return null;
+ if(/отказал|отказался/.test(s))return'lost';
+ for(var i=0;i<STGR.length;i++)if(STGR[i][1].test(s)){if(STGR[i][0]==='pay'&&!/этап|стади/.test(s))continue;return STGR[i][0]}
+ return null}
+function aiTime(s){var m=/(?:^|\s)(?:в|к|на)?\s*(\d{1,2})[:.](\d{2})(?!\d)/.exec(s);if(m&&+m[1]<24&&+m[2]<60)return pad(+m[1])+':'+m[2];
+ m=/(?:^|\s)(?:в|к)\s*(\d{1,2})\s*(утра|вечера|дня|часов|час|ч)?(?![а-яё\d])/.exec(s);if(m){var h=+m[1];if(h>23)return'';if(m[2]==='вечера'&&h<12)h+=12;else if(m[2]==='дня'&&h<8)h+=12;else if(!m[2]&&h>=1&&h<=7)h+=12;return pad(h)+':00'}return''}
+function aiFindE(q,only){
+ var qw=aiW(q);qw=qw.concat(qw.map(aiTr).filter(function(x){return x.length>=3}));var res=[];
+ D.emp.forEach(function(e){var sc=0;aiW(eName(e)).forEach(function(w){if(qw.some(function(x){return x.indexOf(aiSt(w))===0||w.indexOf(aiSt(x))===0}))sc+=3});if(sc)res.push({e:e,sc:sc})});
+ res.sort(function(a,b){return b.sc-a.sc});if(!res.length)return[];return res.filter(function(x){return x.sc===res[0].sc}).map(function(x){return x.e})}
+function aiNoEmp(q,E){var ws=[];E.forEach(function(e){aiW(eName(e)).forEach(function(w){ws.push(aiSt(w));ws.push(aiSt(aiTr(w)))})});return q.split(/\s+/).filter(function(w){var a=aiTr(aiN(w));return!ws.some(function(p){return p.length>=3&&(aiN(w).indexOf(p)===0||a.indexOf(p)===0)})}).join(' ')}
+function aiCap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
+function aiPhone(raw){var m=/\+?\d[\d\s().-]{8,}\d/.exec(raw);if(!m)return'';var d=m[0].replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10?'+1 '+d.slice(0,3)+' '+d.slice(3,6)+'-'+d.slice(6):m[0].trim()}
+function aiGrab(raw,re){var m=re.exec(raw);return m?m[1].trim().replace(/[,;.]+$/,''):''}
+var AIKW='телефон|тел\\.?|номер|адрес|email|e-mail|имейл|почта|договор|сумма|сумму|стоимость|компания|компанию|работа|работы|вид работ|проект|заметка|этап|ставка|ставку';
+function aiNewCl(raw,q){
+ var nm=/клиент[а-яё]*\s+([^\s,;:.]+)(?:\s+([^\s,;:.]+))?/i.exec(raw),name='';
+ if(nm){var stop=new RegExp('^('+AIKW+'|на|по|в|с|из|для|и|у|который|которая)$','i');name=stop.test(nm[1])?'':nm[1];if(name&&nm[2]&&!stop.test(nm[2])&&!/\d/.test(nm[2]))name+=' '+nm[2]}
+ if(!name)return null;name=name.split(' ').map(aiCap).join(' ');
+ var rn=aiNorm(raw),c={name:name,phone:aiPhone(raw),email:aiGrab(raw,/([\w.+-]+@[\w-]+\.[\w.]+)/),addr:aiGrab(raw,new RegExp('адрес[:\\s]+(.+?)(?=,?\\s+(?:'+AIKW+')|$)','i')),work:aiGrab(rn,new RegExp('(?:вид работ|работ[аы]|проект|услуг[аи])[:\\s]+(.+?)(?=,?\\s+(?:'+AIKW+')|[,;]|$)','i'))};
+ var sm=/(?:договор|сумм[а-яё]*|на сумму|стоимост[а-яё]*)\D{0,12}?(\d+(?:\.\d+)?)\s*(тыс[а-яё]*|к(?![а-яё])|k(?![a-z]))?/i.exec(rn);c.sum=sm?Math.round(parseFloat(sm[1])*(sm[2]?1000:1)):0;
+ var best=null;D.cos.forEach(function(co){var f=aiN(co.name).split(/\s+/)[0];if(f.length>=4&&q.indexOf(f)>-1&&(!best||f.length>best.l))best={id:co.id,l:f.length}});
+ c.co=best?best.id:(S.cur||D.cos[0].id);return c}
+function aiNewEmp(raw,q){
+ var nm=/(?:работник[а-яё]*|сотрудник[а-яё]*|подрядчик[а-яё]*|рабоч[а-яё]*)\s+([^\s,;:.\d]+)(?:\s+([^\s,;:.\d]+))?/i.exec(raw);if(!nm)return null;
+ var stop=/^(ставка|ставку|с|по|в|на|за|и|телефон|тел|час|день|подрядчик|кеш)$/i,f=nm[1],l=nm[2]&&!stop.test(nm[2])?nm[2]:'';if(stop.test(f))return null;
+ var rn=aiNorm(raw),rm=/(\d+(?:\.\d+)?)/.exec(rn.replace(/\+?\d[\d\s().-]{8,}\d/g,' ')),day=/(в день|\/\s*день|за день|днев|день)/.test(q);
+ return{first:aiCap(f),last:l?aiCap(l):'',phone:aiPhone(raw),email:'',title:'',type:/подряд|субподряд|кеш|cash|\bsub/.test(q)?'sub':'emp',unit:day?'d':'h',rate:rm?parseFloat(rm[1]):0,start:today(),active:true,vac:'',noOT:false}}
+function aiShift(s,raw,E,cl,dt){
+ var h=null,dys=0,st='',en='',m=/с\s*(\d{1,2})(?:[:.](\d{2}))?\s*(?:до|по|-)\s*(\d{1,2})(?:[:.](\d{2}))?/.exec(s);
+ if(m){st=pad(+m[1])+':'+(m[2]||'00');en=pad(+m[3])+':'+(m[4]||'00');h=calcH(st,en,0)}
+ if(h==null){m=/(\d+(?:\.\d+)?)\s*(?:час|ч(?![а-яё]))/.exec(s);if(m)h=parseFloat(m[1])}
+ m=/(\d+(?:\.\d+)?)\s*(?:дн|день|дня|дней|смен)/.exec(s);if(m)dys=parseFloat(m[1]);else if(/(^|\s)(день|смену|смена|целый день|полный день)(\s|$)/.test(s))dys=1;
+ var un=E.unit==='d'?'d':'h',ov=null,om=/по\s*\$?\s*(\d+(?:\.\d+)?)/.exec(s.replace(/\d+(?:\.\d+)?\s*(?:дн|день|дня|дней|смен|час|ч(?![а-яё]))[а-яё]*/g,' '));if(om)ov=parseFloat(om[1]);
+ if(un==='h'&&dys>0&&h==null&&ov>0)un='d';
+ if(un==='d'){if(!dys&&h)dys=h>=6?1:0.5;if(!dys)return null;var rt=ov>0?ov:(E.unit==='d'?E.rate:0);if(!(rt>0))return null;return{t:'shift',emp:E.id,date:dt,cl:cl?cl.id:0,site:cl?cl.name:'',start:'',end:'',brk:0,hours:0,rate:rt,unit:'d',days:dys,note:'помощник'}}
+ if(h==null&&dys)h=8*dys;if(!(h>0))return null;
+ return{t:'shift',emp:E.id,date:dt,cl:cl?cl.id:0,site:cl?cl.name:'',start:st,end:en,brk:0,hours:h,rate:ov>0?ov:E.rate,unit:'h',days:0,note:'помощник'}}
+function aiPlan(q,raw,found){
+ var acts=[],ask='',dtAll=aiDate(q),E=aiFindE(q),eFirst=E.length?E[0]:null,single=aiHas(q,['задач','заметк','напомни','комментар','примечан']);
+ var mk=(/(созда|добав|завед)[а-яё]*\s+(нов[а-яё]+\s+)?клиент(?![уеа]\s+(?!.*(телефон|адрес|договор)))/.test(q)||/нов[а-яё]+\s+клиент/.test(q))&&!(found.length&&/(плат|получил|депозит|аванс|extra|экстра|расход|потрат|этап|договор)/.test(q)&&!/(созда|нов[а-яё]+\s+клиент)/.test(q));
+ if(mk){var nc=aiNewCl(raw,q);if(nc){var dup=D.cl.some(function(x){return aiN(x.name)===aiN(nc.name)});acts.push({t:'newcl',c:nc,warn:dup?'Клиент с таким именем уже есть':''});return{acts:acts,newc:true,cands:[]}}}
+ if(/(созда|добав|завед|нов)[а-яё]*.*(работник|сотрудник|подрядчик)/.test(q)&&!/(отработ|работал|смен)/.test(q)){var ne=aiNewEmp(raw,q);if(ne){var d2=D.emp.some(function(x){return aiN(eName(x))===aiN(eName(ne))});return{acts:[{t:'newemp',e:ne,warn:(d2?'Такой работник уже есть. ':'')+(ne.rate>0?'':'Укажите ставку позже в карточке')}]}}}
+ if(!E.length&&!single){var nw=aiNewWorkShift(raw,q,found,dtAll);if(nw)return nw}
+ var segs=single?[raw]:aiSegs(raw),cl=found.length===1?found[0]:null;
+ var foundE=eFirst?aiFind(aiNoEmp(q,E)):found;if(eFirst)cl=foundE.length===1?foundE[0]:null;
+ segs.forEach(function(sr){
+  var s=aiN(aiNorm(sr)),dt=aiDate(s)||dtAll||today();
+  // выполнить задачу
+  if(/(выполн|заверш|закро|закрыт|отмет|сделан)/.test(s)&&aiHas(s,['задач'])){
+   var qw=aiW(s).filter(function(w){return w.length>=4&&!/^(выполн|заверш|закро|закрыт|отмет|задач|сделан)/.test(w)}),best=null,bs=0;
+   D.tk.forEach(function(k){if(k.done)return;var sc=0,kw=aiW(k.text);qw.forEach(function(w){if(kw.some(function(x){return x.indexOf(aiSt(w))===0||w.indexOf(aiSt(x))===0}))sc++});if(sc>bs){bs=sc;best=k}});
+   if(best)acts.push({t:'taskdone',id:best.id,text:best.text});else ask='Не нашёл такую открытую задачу. Напишите слово из её названия.';return}
+  var stg2=aiStageOf(s);if(stg2){acts.push({t:'stage',st:stg2,needC:1});return}
+  if(aiHas(s,['визит','встреч','осмотр','замер','созвон','звонок','консультац','приехать','поехать'])&&/(запиш|добав|назнач|поставь|создай|запланир|намеч|нужно|надо|приглас)/.test(s)&&!aiKindOf(s)){
+   var ti=aiHas(s,['осмотр'])?'Осмотр':aiHas(s,['замер'])?'Замер':aiHas(s,['созвон','звонок'])?'Созвон':aiHas(s,['консультац'])?'Консультация':aiHas(s,['встреч'])?'Встреча':'Визит';
+   acts.push({t:'ev',title:ti,date:aiDate(s)||dtAll||today(),time:aiTime(s)});return}
+  if(aiHas(s,['задач','напомни','напоминан'])){
+   var tx=sr.replace(/^\s*(добавь|создай|запиши|поставь)?\s*(мне\s+)?(новую\s+)?(задачу|задача|напоминание|напомни(\s+мне)?)\s*[:\-—]?\s*/i,'').replace(/\s+(на\s+)?(завтра|сегодня|послезавтра)\s*$/i,'').replace(/\s+(в|на)\s+(понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)\s*$/i,'').trim();
+   if(!tx)tx=sr.trim();acts.push({t:'task',text:tx.charAt(0).toUpperCase()+tx.slice(1),date:aiDate(s)||dtAll||'',needC:0});return}
+  if(aiHas(s,['заметк','комментар','примечан'])){
+   var nt=sr.replace(/^.*?(заметк[а-яё]*|комментар[а-яё]*|примечан[а-яё]*)\s*[:\-—]?\s*/i,'').trim();if(!nt)return;acts.push({t:'note',text:nt,needC:1});return}
+  if(eFirst){
+   var pw=/(выплат|зарплат|заплат|плат|аванс|выдал|расчет|рассчит|получил)/.test(s),sh=/(отработ|работал|смен|вышел|выходил|вышла|час|дн|день|дня|дней)/.test(s),am=aiAmt(s);
+   var sh2=sh&&!(pw&&am>0&&!/(отработ|работал|вышел|выходил|вышла)/.test(s)&&!/\d+\s*(час|ч(?![а-яё])|дн)/.test(s));
+   if(sh2){var sa=aiShift(s,sr,eFirst,cl,dt);if(sa){acts.push(sa);return}else{ask='Сколько часов или дней отработал '+eName(eFirst)+'? Например: «'+eFirst.first+' отработал вчера 8 часов на Afton».';return}}
+   if(pw&&am>0){var mth=aiMethod(s),cash=/кеш|нал(?![а-яё])|cash|без hst|без хст/.test(s),per=/за месяц|за этот месяц/.test(s)?'month':'week',a1,b1;
+    if(per==='month'){var dd=pd(dt);a1=ymd(new Date(dd.getFullYear(),dd.getMonth(),1));b1=ymd(new Date(dd.getFullYear(),dd.getMonth()+1,0))}else{a1=wkS(dt);b1=addD(a1,6)}
+    acts.push({t:'wpay',emp:eFirst.id,amt:am,method:cash?'Cash':(mth==='Cash'?'E-transfer':mth),date:dt,from:a1,to:b1,hst:eFirst.type==='sub'&&!cash});return}}
+  var k=aiKindOf(s),amt=aiAmt(s);if(!k||!(amt>0))return;
+  if(k==='extra')acts.push({t:'extra',amt:amt,date:dt,title:'Extra',needC:1});
+  else if(k==='exp'){var vd=/home depot|хоум депо/.test(s)?'Home Depot':/rona|рона/.test(s)?'RONA':'';acts.push({t:'exp',amt:amt,date:dt,cat:aiExpCat(s),vendor:vd,needC:1})}
+  else if(k==='pay')acts.push({t:'pay',amt:amt,date:dt,method:aiMethod(s),needC:1});
+  else acts.push({t:'sum',amt:amt,needC:1});
+ });
+ return{acts:acts,ask:ask,cl:cl,cands:eFirst?foundE:found}}
+
+function aiNewWorkShift(raw,q,found,dtAll){
+ var m=/(?:^|[\s,.;])([a-zа-яёіїє][a-zа-яёіїє'-]{1,})\s+(?:отработал[аи]?|поработал[аи]?|работал[аи]?|вышел|вышла)(?=\s|$)/i.exec(raw);if(!m)return null;
+ var nm=m[1];if(/^(я|мы|он|она|они|вчера|сегодня|завтра|тоже|уже|кто|тот|там|как)$/i.test(nm))return null;
+ if(found.length&&aiN(found[0].name).split(/\s+/).some(function(w){return aiN(nm).indexOf(aiSt(w))===0}))return null;
+ var s=aiN(aiNorm(raw)),dm=/(\d+(?:\.\d+)?)\s*(?:дн|день|дня|дней|смен)[а-яё]*/.exec(s),hm=/(\d+(?:\.\d+)?)\s*(?:час|ч(?![а-яё]))[а-яё]*/.exec(s),days=dm?parseFloat(dm[1]):0,hrs=hm?parseFloat(hm[1]):0;
+ if(!days&&!hrs&&/(^|\s)(день|смену|смена)(\s|$)/.test(s))days=1;
+ if(!days&&!hrs)return null;
+ var rest=s.replace(dm?dm[0]:'§§','  ').replace(hm?hm[0]:'§§','  '),rm=/по\s*\$?\s*(\d+(?:\.\d+)?)/.exec(rest)||/(\d+(?:\.\d+)?)\s*(?:\$|дол[а-я]*|cad|кад)?\s*(?:в|за|\/)\s*(?:день|час|ч(?![а-яё]))/.exec(rest)||/\$\s*(\d+(?:\.\d+)?)/.exec(rest);
+ var rate=rm?parseFloat(rm[1]):0,perDay=/(?:в|за|\/)\s*день|\/день/.test(rest)||(days>0&&!hrs&&!/(?:в|за|\/)\s*час/.test(rest)),unit=perDay?'d':'h';
+ if(unit==='d'&&!days&&hrs)days=hrs>=6?1:0.5;if(unit==='h'&&!hrs)return null;
+ var hst=/(\+|плюс|с|и)\s*hst|\bhst\b|хст/.test(s)&&!/без\s*hst|без хст/.test(s),sub=hst||/подряд|кеш|cash|\bsub|нал(?![а-яё])/.test(s),cl=found.length===1?found[0]:null,dt=aiDate(s)||dtAll||today(),nmc=nm.charAt(0).toUpperCase()+nm.slice(1);
+ var e={first:nmc,last:'',phone:'',email:'',title:'',type:sub?'sub':'emp',unit:unit,rate:rate,start:today(),active:true,vac:'',noOT:false};
+ return{acts:[{t:'newemp',e:e,key:'n1',warn:rate>0?'':'Укажите ставку позже в карточке'},{t:'shift',empKey:'n1',name:nmc,emp:0,date:dt,cl:cl?cl.id:0,site:cl?cl.name:'',start:'',end:'',brk:0,hours:unit==='h'?hrs:0,rate:rate,unit:unit,days:unit==='d'?days:0,note:'помощник',hstNote:hst,sub:sub}],cands:[]}}
+function aiNeedC(P){return P.acts.some(function(a){return a.needC})}
+function aiCmd(q,found,raw){
+ raw=raw||q;
+ if(/(отмени|откати)[а-яё]*\s*(последн|действ|это)|верни как было|^откат$|^отмени$/.test(q))return aiUndo();
+ if(AIP&&AIP.need&&found.length){var Pl=aiPlan(q,raw,found);if(!Pl.acts.length){if(found.length>1)return aiPick(found);AIP.c=found[0].id;AIP.need=false;return aiCardHtml()}}
+ var verbs=/(добав|внес|запиш|запис|созда|получил|оплатил|заплатил|платил|потратил|купил|закупил|проведи|поставь|перенес|перевед|смени|измени|отметь|закро|отработ|выплат|назнач|напомни|завед|работал|поработал|нов[а-яё]+\s+(работник|сотрудник|подрядчик|клиент))/.test(q);
+ var hasNum=/\d/.test(q);if(!verbs&&!(hasNum&&aiKindOf(q)&&found.length))return null;
+ var P=aiPlan(q,raw,found);
+ if(!P.acts.length)return P.ask||null;
+ var date=aiDate(q)||today(),needC=aiNeedC(P)&&!P.newc;
+ AIP={c:0,acts:P.acts,ask:P.ask,need:false,date:date};
+ if(needC){var cd=P.cands||[];
+  if(!cd.length){AIP.need=true;return'В какой проект? Напишите имя клиента или адрес, например «Afton».'}
+  if(cd.length>1){AIP.need=true;return aiPick(cd)}
+  AIP.c=cd[0].id}
+ else if(P.cl)AIP.c=P.cl.id;
+ return aiCardHtml()}
+function aiPick(found){return'Нашёл несколько проектов. Уточните:'+found.slice(0,5).map(function(c){return'<div class="ai-i"><button class="ai-b" style="margin:0" data-act="aiq" data-q="'+esc(c.name+' '+(c.addr||''))+'">'+esc(c.name)+(c.work?' · '+esc(c.work):'')+(c.addr?' · '+esc(c.addr):'')+'</button></div>'}).join('')}
+function aiDesc(a,c){
+ var dl=function(d){return d&&d!==today()?' · '+aiLabel(d):''},w=[];
+ var cn=c?c.name:'';
+ if(a.t==='pay'){var rest=c?rv(c)-c.paid:0;if(c&&c.sum<=0&&!extrasOf(c))w.push('договор не указан');else if(c&&a.amt>rest+0.005)w.push('больше остатка ('+money(Math.max(0,rest))+')');if(c&&(c.payments||[]).some(function(p){return Math.abs(p.amount-a.amt)<0.005&&p.date===a.date}))w.push('похоже на дубль: такая оплата уже есть');return'💵 Оплата клиента <b>'+m2(a.amt)+'</b> ('+a.method+')'+dl(a.date)+aiW2(w)}
+ if(a.t==='extra')return'➕ Extra <b>'+m2(a.amt)+'</b>'+dl(a.date);
+ if(a.t==='exp')return'🧾 Расход <b>'+m2(a.amt)+'</b> ('+catOf(a.cat).n+(a.vendor?', '+a.vendor:'')+')'+dl(a.date);
+ if(a.t==='sum')return'📄 Сумма договора: '+(c?money(c.sum)+' → ':'')+'<b>'+money(a.amt)+'</b>';
+ if(a.t==='stage')return'🔀 Этап: '+(c?stg(c.st).n+' → ':'')+'<b>'+stg(a.st).n+'</b>';
+ if(a.t==='ev')return'📅 '+esc(a.title)+(cn?' · '+esc(cn):'')+' · <b>'+aiLabel(a.date)+(a.time?' в '+a.time:'')+'</b>';
+ if(a.t==='task')return'✅ Задача: <b>'+esc(a.text)+'</b>'+(a.date?' · до '+aiLabel(a.date):'');
+ if(a.t==='taskdone')return'✔ Задача выполнена: <b>'+esc(a.text)+'</b>';
+ if(a.t==='note')return'📝 Заметка: <b>'+esc(a.text)+'</b>';
+ if(a.t==='newcl'){var x=a.c;return'👤 Новый клиент <b>'+esc(x.name)+'</b><br><small>'+esc(coOf(x.co).name)+(x.work?' · '+esc(x.work):'')+(x.addr?' · '+esc(x.addr):'')+(x.phone?' · '+esc(x.phone):'')+(x.email?' · '+esc(x.email):'')+(x.sum?' · договор '+money(x.sum):'')+'</small>'+aiW2(a.warn?[a.warn]:[])}
+ if(a.t==='newemp'){var e=a.e;return'👷 Новый работник <b>'+esc(eName(e))+'</b><br><small>'+(e.type==='sub'?'Subcontractor':'Employee')+' · '+(e.rate>0?rateTxt(e):'ставка не указана')+'</small>'+aiW2(a.warn?[a.warn]:[])}
+ if(a.t==='shift'){var em=a.empKey?{first:a.name,last:'',unit:a.unit,rate:a.rate}:empOf(a.emp);var hs=a.hstNote?(function(){var base=a.unit==='d'?a.days*a.rate:a.hours*a.rate,tx=base*(+D.set.tax||0)/100;return'<br><small>Начислено '+m2(base)+' + HST '+(+D.set.tax||0)+'% '+m2(tx)+' = <b>'+m2(base+tx)+'</b> при выплате</small>'})():'';var dup=D.ts.some(function(s){return s.emp===a.emp&&s.date===a.date&&((a.unit==='d'&&s.unit==='d')||(a.unit==='h'&&!a.start&&s.hours===a.hours&&(s.cl||0)===a.cl))});return'⏱ Смена <b>'+esc(eName(em))+'</b> · '+aiLabel(a.date)+' · '+(a.unit==='d'?hh(a.days)+' дн':hh(a.hours)+' ч'+(a.start?' ('+a.start+'–'+a.end+')':''))+(a.site?' · '+esc(a.site):'')+'<br><small>ставка '+(a.empKey?rateTxt(em):rateTxt({unit:a.unit,rate:a.rate}))+'</small>'+hs+aiW2(dup?['похожая смена уже записана']:[])}
+ if(a.t==='wpay'){var em2=empOf(a.emp),ag=eAgg([a.from,a.to],a.emp);if(a.amt>ag.bal+0.005)w.push('больше остатка за период ('+m2(Math.max(0,ag.bal))+')');if(D.pay.some(function(p){return p.emp===a.emp&&p.from===a.from&&p.to===a.to&&Math.abs(p.amount-a.amt)<0.005}))w.push('такая выплата уже есть (дубль)');return'💸 Выплата <b>'+esc(eName(em2))+'</b> '+m2(a.amt)+' ('+a.method+(a.hst?', + HST':', без HST')+')'+dl(a.date)+'<br><small>за период '+fdate(a.from)+' – '+fdate(a.to)+' · начислено '+m2(ag.net)+', выплачено '+m2(ag.paid)+'</small>'+aiW2(w)}
+ return''}
+function aiW2(w){return w.length?'<br><small style="color:#f59e0b">⚠ '+w.map(esc).join('; ')+'</small>':''}
+function aiCardHtml(){
+ var P=AIP,c=P.c?clOf(P.c):null;
+ if(!P.acts.length)return'Нечего записывать.';
+ var h='<b>Проверьте перед записью</b>'+(c?'<br>Проект: <b>'+esc(c.name)+'</b>'+(c.work?' · '+esc(c.work):'')+'<br><small>этап: '+stg(c.st).n+'</small>':'');
+ h+=P.acts.map(function(a,i){return'<div class="ai-i"><button class="ai-x" data-act="aidrop" data-i="'+i+'">×</button>'+aiDesc(a,c)+'</div>'}).join('');
+ if(c){var p=0,e=0,s=null;P.acts.forEach(function(a){if(a.t==='pay')p+=a.amt;if(a.t==='extra')e+=a.amt;if(a.t==='sum')s=a.amt});
+  if(p||e||s!==null){var tot=(s!==null?s:(+c.sum||0))+extrasOf(c)+e,pd2=c.paid+p;h+='<br><small>После записи: договор+extra '+money(tot)+', оплачено '+money(pd2)+', остаток <b>'+money(tot-pd2)+'</b></small>'}}
+ if(P.ask)h+='<br><small>'+esc(P.ask)+'</small>';
+ return h+'<br><button class="ai-b" data-act="aiyes">✓ Подтвердить</button> <button class="ai-b" data-act="aino">Отмена</button>'}
+function aiSnap(){return JSON.stringify({cos:D.cos,cl:D.cl,ev:D.ev,tk:D.tk,emp:D.emp,ts:D.ts,pay:D.pay,log:D.log})}
+function aiUndo(){if(!AIU)return'Нечего отменять: последнее действие уже отменено или ещё не было записей.';var o=JSON.parse(AIU);D.cos=o.cos;D.cl=o.cl;D.ev=o.ev;D.tk=o.tk;D.emp=o.emp;D.ts=o.ts;D.pay=o.pay;D.log=o.log;AIU=null;AIP=null;save();render();return'Отменил последние записи ↩ Данные вернулись как были.'}
 function aiApply(){
- var P=AIP,c=P&&P.c?clOf(P.c):null;if(!c)return'Нечего подтверждать.';
- P.items.forEach(function(it){
-  if(it.k==='extra')c.extras.push({id:uid(),title:'Extra',amount:it.amt,date:P.date,note:''});
-  else if(it.k==='exp')c.exp.push({id:uid(),cat:it.cat,amount:it.amt,date:P.date,vendor:it.vendor,note:'',fid:0});
-  else c.payments.push({id:uid(),amount:it.amt,date:P.date,method:it.method,note:''})});
- c.cost=expManual(c);c.paid=paidOf(c);save();AIP=null;render();
- return'Готово ✓<br>'+aiProfit(c)}
+ var P=AIP;if(!P||!P.acts.length)return'Нечего подтверждать.';
+ var c=P.c?clOf(P.c):null,done=[],skip=[],snap=aiSnap(),touched=null,km={},payHint='';
+ P.acts.forEach(function(a){
+  var cc=c||touched;
+  if(a.t==='newcl'){var x=a.c,n={id:uid(),co:x.co,name:x.name,work:x.work||'',addr:x.addr||'',phone:x.phone||'',email:x.email||'',note:'',sum:x.sum||0,paid:0,cost:0,src:'',st:'new',marks:{},mts:{},due:'',created:Date.now(),closedAt:null,files:[],payments:[],exp:[],docs:[],extras:[]};D.cl.push(n);touched=n;done.push('Клиент '+x.name+' создан');return}
+  if(a.t==='newemp'){var ne=JSON.parse(JSON.stringify(a.e));ne.id=uid();ne.created=Date.now();D.emp.push(ne);if(a.key)km[a.key]=ne.id;elog('emp','add','Добавлен работник '+eName(ne)+' (помощник)');done.push('Работник '+eName(ne)+' добавлен');return}
+  if(a.t==='shift'){if(a.empKey){if(!km[a.empKey]){skip.push('смена '+a.name+' (работник не добавлен)');return}a.emp=km[a.empKey]}if(a.hstNote)payHint=a.name+' '+(a.unit==='d'?a.days*a.rate:a.hours*a.rate);var rc={id:uid(),emp:a.emp,date:a.date,cl:a.cl,site:a.site,start:a.start,end:a.end,brk:0,hours:a.hours,rate:a.rate,unit:a.unit,days:a.days,note:'помощник',src:'manual',created:Date.now(),updated:Date.now()};D.ts.push(rc);elog('ts','add','Смена '+eN(a.emp)+' · '+fdate(a.date)+' · '+(a.unit==='d'?hh(a.days)+' дн':hh(a.hours)+' ч')+(a.site?' · '+a.site:'')+' (помощник)');done.push('Смена '+eN(a.emp)+' записана');return}
+  if(a.t==='wpay'){if(D.pay.some(function(p){return p.emp===a.emp&&p.from===a.from&&p.to===a.to&&Math.abs(p.amount-a.amt)<0.005})){skip.push('выплата '+eN(a.emp)+' (дубль)');return}var rp={id:uid(),emp:a.emp,date:a.date,amount:r2(a.amt),hst:a.hst?r2(a.amt*(+D.set.tax||0)/100):0,method:a.method,from:a.from,to:a.to,note:'помощник',created:Date.now()};D.pay.push(rp);elog('pay','pay','Выплата '+eN(a.emp)+' · '+m2(a.amt)+' · за '+fdate(a.from)+' – '+fdate(a.to)+' ('+a.method+', помощник)');done.push('Выплата '+eN(a.emp)+' '+m2(a.amt));return}
+  if(a.t==='task'){D.tk.push({id:uid(),cl:cc?cc.id:0,text:a.text,date:a.date||'',done:false});done.push('Задача добавлена');return}
+  if(a.t==='taskdone'){D.tk.forEach(function(k){if(k.id===a.id)k.done=true});done.push('Задача выполнена');return}
+  if(a.t==='ev'){D.ev.push({id:uid(),co:cc?cc.co:(S.cur||D.cos[0].id),cl:cc?cc.id:0,title:a.title,date:a.date,time:a.time||'',note:'',done:false});done.push(a.title+' записан на '+aiLabel(a.date));return}
+  if(!cc){skip.push('нет проекта');return}
+  if(a.t==='extra'){cc.extras.push({id:uid(),title:a.title||'Extra',amount:a.amt,date:a.date,note:''});done.push('Extra '+m2(a.amt))}
+  else if(a.t==='exp'){cc.exp.push({id:uid(),cat:a.cat,amount:a.amt,date:a.date,vendor:a.vendor,note:'',fid:0});done.push('Расход '+m2(a.amt))}
+  else if(a.t==='pay'){cc.payments.push({id:uid(),amount:a.amt,date:a.date,method:a.method,note:''});done.push('Оплата '+m2(a.amt))}
+  else if(a.t==='sum'){cc.sum=a.amt;done.push('Договор '+money(a.amt))}
+  else if(a.t==='stage'){cc.st=a.st;if(a.st==='done'&&!cc.closedAt)cc.closedAt=Date.now();if(a.st!=='done')cc.closedAt=null;done.push('Этап: '+stg(a.st).n)}
+  else if(a.t==='note'){cc.note=(cc.note?cc.note+'\n':'')+fdate(today())+': '+a.text;done.push('Заметка добавлена')}
+ });
+ var tc=c||touched;if(tc){tc.cost=expManual(tc);tc.paid=paidOf(tc)}
+ AIU=snap;save();AIP=null;render();
+ var h='Готово ✓<br>'+done.map(function(x){return'• '+esc(x)}).join('<br>')+(skip.length?'<br><small>Пропущено: '+skip.map(esc).join(', ')+'</small>':'');
+ if(tc&&P.acts.some(function(a){return a.t==='pay'||a.t==='extra'||a.t==='exp'||a.t==='sum'}))h+='<br><br>'+aiProfit(tc);
+ else if(tc)h+='<br><button class="ai-b" data-act="aiopen" data-id="'+tc.id+'">Открыть карточку</button>';
+ if(payHint)h+='<br><button class="ai-b" data-act="aiq" data-q="Выплати '+esc(payHint)+'">Записать выплату (+HST)</button>';
+ return h+'<br><button class="ai-b" data-act="aiundo">↩ Отменить</button>'}
 
 function aiN(x){return String(x||'').toLowerCase().replace(/ё/g,'е')}
 function aiW(x){return aiN(x).split(/[^a-zа-я0-9]+/).filter(function(w){return w.length>=3})}
 function aiSt(w){return w.slice(0,Math.max(3,w.length-2))}
 function aiHas(q,a){for(var i=0;i<a.length;i++)if(q.indexOf(a[i])>-1)return true;return false}
 function aiDate(q){
- var t=today();if(q.indexOf('послезавтра')>-1)return addD(t,2);if(q.indexOf('завтра')>-1)return addD(t,1);if(q.indexOf('вчера')>-1)return addD(t,-1);if(q.indexOf('сегодня')>-1)return t;
- var mn=['январ','феврал','март','апрел','мая','июн','июл','август','сентябр','октябр','ноябр','декабр'],m=/(\d{1,2})\s*(январ|феврал|март|апрел|мая|июн|июл|август|сентябр|октябр|ноябр|декабр)/.exec(q);
+ var t=today();q=q.replace(/\d+(?:\.\d+)?\s*(?:тыс[а-яё]*|к(?![а-яё])|k(?![a-z])|\$|дол)/g,' ');
+ if(q.indexOf('послезавтра')>-1)return addD(t,2);if(q.indexOf('позавчера')>-1)return addD(t,-2);if(q.indexOf('завтра')>-1)return addD(t,1);if(q.indexOf('вчера')>-1)return addD(t,-1);if(q.indexOf('сегодня')>-1)return t;
+ var m=/через\s+(\d+)\s*(дн|день|дня|дней|недел)/.exec(q);if(m)return addD(t,m[2]==='недел'?7*(+m[1]):+m[1]);
+ if(/на следующей неделе|через неделю/.test(q))return addD(t,7);
+ var mn=['январ','феврал','март','апрел','мая','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+ m=/(\d{1,2})\s*(январ|феврал|март|апрел|мая|июн|июл|август|сентябр|октябр|ноябр|декабр)/.exec(q);
  if(m)return new Date().getFullYear()+'-'+pad(mn.indexOf(m[2])+1)+'-'+pad(+m[1]);
- m=/(\d{1,2})[.\/](\d{1,2})/.exec(q);if(m)return new Date().getFullYear()+'-'+pad(+m[2])+'-'+pad(+m[1]);
- var wd=['понедельник','вторник','сред','четверг','пятниц','суббот','воскресень'];
- for(var i=0;i<7;i++)if(q.indexOf(wd[i])>-1){var d=pd(t),cur=(d.getDay()+6)%7,diff=(i-cur+7)%7;return addD(t,diff)}
+ m=/(?:^|[^\d.])(\d{1,2})[.\/](\d{1,2})(?![\d])/.exec(q);if(m&&+m[1]>=1&&+m[1]<=31&&+m[2]>=1&&+m[2]<=12)return new Date().getFullYear()+'-'+pad(+m[2])+'-'+pad(+m[1]);
+ var wd=[/понедельник/,/вторник/,/(^|[^а-яё])сред[аыуе]/,/четверг/,/пятниц/,/суббот/,/воскресень/];
+ for(var i=0;i<7;i++)if(wd[i].test(q)){var cur=(pd(t).getDay()+6)%7;if(/прошл/.test(q)){var bk=(cur-i+7)%7||7;return addD(t,-bk)}return addD(t,(i-cur+7)%7)}
  return null}
 function aiLabel(ds){var t=today();if(ds===t)return'сегодня';if(ds===addD(t,1))return'завтра';if(ds===addD(t,-1))return'вчера';return DOW[(pd(ds).getDay()+6)%7]+', '+fdate(ds)}
 function aiRange(q){var t=today(),k='month',lb='за этот месяц';if(q.indexOf('сегодня')>-1){k='day';lb='за сегодня'}else if(q.indexOf('недел')>-1){k='week';lb='за эту неделю'}else if(/\bгод|за год/.test(q)){k='year';lb='за этот год'}
@@ -812,11 +972,64 @@ function aiUnpaid(list){
  if(!L.length)return'Неоплаченных счетов нет.';
  L.sort(function(a,b){return((a.st==='overdue'?0:1)-(b.st==='overdue'?0:1))||(a.d.due>b.d.due?1:-1)});
  return'<b>Неоплаченные счета: '+m2(tot)+'</b>'+L.slice(0,12).map(function(x){var st=IS[x.st];return'<div class="ai-i">'+esc(x.c.name)+' · '+esc(x.d.num)+'<br><b style="color:'+st[1]+'">'+m2(x.b)+'</b> <small>'+st[0]+(x.d.due?' · до '+fdate(x.d.due):'')+'</small></div>'}).join('')}
+var AIHELP='Я умею <b>записывать</b> (сначала покажу карточку на одобрение) и <b>отвечать</b>.<br><br><b>Записать:</b><br>• Slava платил 15000 (кеш, etransfer, карта)<br>• Добавь в проект Afton 15000 extra и расходы 2000 Home Depot<br>• Поставь договор Maple на 9500<br>• Переведи Slava на этап Estimate / закрой проект<br>• Запиши визит к Slava завтра в 10:30<br>• Добавь задачу позвонить Maple в пятницу<br>• Заметка Slava: просил сменить плитку<br>• Создай клиента Иван, телефон 416 555 0100, адрес 12 Main St, договор 20000<br>• Anna отработала вчера 8 часов на Afton<br>• Bob отработал 1 день / Выплати Bob 250 кеш<br>• Создай работника Иван ставка 30 в час<br>• Отмени последнее<br><br><b>Спросить:</b><br>• К кому завтра ехать? / Что в пятницу?<br>• Прибыль по Славе / за неделю / топ проектов<br>• Кто мне должен? / Неоплаченные счета<br>• Платежи Slava / Расходы Slava<br>• Часы Anna за неделю / Сколько я должен работникам<br>• Клиенты Ventox / Клиенты на этапе Estimate<br>• Телефон Maple Trade / Задачи / Просрочено';
+function aiClLine(c){return'<div class="ai-i"><b>'+esc(c.name)+'</b>'+(c.work?' · '+esc(c.work):'')+' <small>'+stg(c.st).n+'</small><br>Договор '+money(rv(c))+' · оплачено '+money(c.paid)+' · остаток <b>'+money(rv(c)-c.paid)+'</b></div>'}
+function aiRead(raw,q,found,dt){
+ var E=aiFindE(q),has=function(a){return aiHas(q,a)},R=aiRange(q),all=has(['все время','всё время','за все','всего']);
+ if(/^(привет|здравств|добрый|доброе|добрый|хай|hello)(\s|$|[!.,])/.test(q)&&q.length<30)return'Привет! Напишите, что записать или что показать. Например: «Slava платил 15000». Всё, что я записываю, сначала показываю вам на одобрение.<br><button class="ai-b" data-act="aiq" data-q="Что умеешь?">Что я умею</button>';
+ if(has(['что умеешь','что ты умеешь','что можешь','помощь','помоги мне','help','команды','возможност'])&&!found.length&&!E.length)return AIHELP;
+ if(has(['баланс','сколько денег','сколько у меня денег','касса','остаток денег'])&&!found.length&&!E.length){var al=balData(null),av=al.inc-al.ex-al.wp-al.hst;return'<b>Доступный баланс: <span style="color:'+(av>=0?'#22c55e':'#ef4444')+'">'+m2(av)+'</span></b><br>Поступления '+money(al.inc)+' − расходы '+money(al.ex)+' − выплаты работникам '+money(al.wp+al.hst)+'<br><button class="ai-b" data-act="balopen">Открыть баланс</button>'}
+ // работники
+ var wkw=has(['час','отработ','заработ','начисл','зарплат','выплач','выплат','баланс','смен']),owe=has(['должен','должны','долг','остаток','к выплате']);
+ if((E.length&&(wkw||owe||has(['сколько','платеж','итог','отчет','отчёт'])))&&!/\d{3,}/.test(q)){
+  var e=E[0],rg=all?ALLR:R.r,lb=all?'за всё время':R.lb,a=eAgg(rg,e.id),days=0,sites={};
+  D.ts.forEach(function(s){if(s.open||s.emp!==e.id||!inR(s.date,rg))return;if(s.unit==='d')days+=+s.days||0;var k=s.site||'—';sites[k]=(sites[k]||0)+(s.unit==='d'?(+s.days||0):(+s.hours||0))});
+  var h='<b>'+esc(eName(e))+'</b> · '+(e.type==='sub'?'Subcontractor':'Employee')+' · '+rateTxt(e)+'<br>'+lb+':<br>'+(days?'Дней: '+hh(days)+'<br>':'')+'Часы: '+hh(a.h)+(a.ot?' (сверхурочные '+hh(a.ot)+')':'')+'<br>Начислено: <b>'+m2(a.net)+'</b><br>Выплачено: '+m2(a.paid)+'<br>Остаток к выплате: <b style="color:'+(a.bal>0.005?'#f59e0b':'#16a34a')+'">'+m2(a.bal)+'</b>';
+  var sk=Object.keys(sites);if(sk.length)h+='<br><small>По объектам: '+sk.map(function(k){return esc(k)+' '+hh(sites[k])}).join(' · ')+'</small>';
+  return h}
+ if(!E.length&&has(['работник','рабоч','сотрудник','зарплат','подрядчик'])&&(wkw||owe||has(['сколько','кто']))&&!found.length){
+  var rg2=(owe||all)?ALLR:R.r,lb2=(owe||all)?'всего':R.lb,tot=0,tp=0,th=0,rows=[];
+  D.emp.forEach(function(x){var g=eAgg(rg2,x.id);if(g.n||g.paid||Math.abs(g.bal)>0.005){rows.push({e:x,g:g});tot+=Math.max(0,g.bal);tp+=g.paid;th+=g.h}});
+  if(!rows.length)return'За этот период записей по работникам нет.';
+  rows.sort(function(x,y){return y.g.bal-x.g.bal});
+  return'<b>Работники · '+lb2+'</b><br>'+(owe?'Нужно выплатить: <b>'+m2(tot)+'</b>':'Часы: '+hh(th)+' · выплачено '+m2(tp)+' · к выплате <b>'+m2(tot)+'</b>')+rows.map(function(x){return'<div class="ai-i"><b>'+esc(eName(x.e))+'</b> · '+hh(x.g.h)+' ч · начислено '+m2(x.g.net)+'<br>выплачено '+m2(x.g.paid)+' · остаток <b>'+m2(x.g.bal)+'</b></div>'}).join('')}
+ // долги клиентов
+ if(!found.length&&(has(['кто мне должен','кто должен','должники','должны мне','сколько мне должн','остатки по проект','дебитор'])||(has(['должн','долг'])&&has(['клиент','проект'])))&&!has(['счет','счёт','инвойс'])){
+  var L=D.cl.filter(function(c){return c.st!=='lost'&&rv(c)-c.paid>0.5}).sort(function(x,y){return(rv(y)-y.paid)-(rv(x)-x.paid)}),sum=L.reduce(function(s,c){return s+rv(c)-c.paid},0);
+  if(!L.length)return'Все проекты оплачены полностью.';
+  return'<b>Клиенты должны: '+money(sum)+'</b>'+L.slice(0,10).map(aiClLine).join('')}
+ // топ проектов
+ if(!found.length&&has(['топ','самые прибыльные','самый прибыльный','лучшие проекты','рейтинг','самые выгодные'])){
+  var T=D.cl.filter(function(c){return c.st!=='lost'&&rv(c)>0}).map(function(c){return{c:c,pr:rv(c)-expOf(c)}}).sort(function(x,y){return y.pr-x.pr}).slice(0,7);
+  if(!T.length)return'Пока нет проектов с суммой договора.';
+  return'<b>Самые прибыльные проекты:</b>'+T.map(function(x){var m=Math.round(x.pr/rv(x.c)*100);return'<div class="ai-i"><b>'+esc(x.c.name)+'</b>'+(x.c.work?' · '+esc(x.c.work):'')+'<br><b style="color:'+(x.pr>=0?'#16a34a':'#ef4444')+'">'+money(x.pr)+'</b> <small>маржа '+m+'%</small></div>'}).join('')}
+ // платежи / extra / расходы клиента
+ if(found.length===1){var c=found[0];
+  if(has(['платеж','платёж','оплаты','оплатил','платил','история','вносил','получил от','сколько заплат'])){
+   var P=(c.payments||[]).slice().sort(function(x,y){return x.date<y.date?1:-1});
+   return'<b>'+esc(c.name)+'</b>: оплачено <b>'+money(c.paid)+'</b> из '+money(rv(c))+', остаток '+money(rv(c)-c.paid)+(P.length?P.slice(0,10).map(function(p){return'<div class="ai-i">'+m2(p.amount)+' · '+esc(p.method||'')+' <small>'+fdate(p.date)+'</small></div>'}).join(''):'<br><small>Оплат пока нет.</small>')}
+  if(has(['extra','экстра','допработ'])&&!has(['прибыл'])){var X=c.extras||[];return'<b>'+esc(c.name)+'</b>: extra '+money(extrasOf(c))+(X.length?X.map(function(x){return'<div class="ai-i">'+m2(x.amount)+' · '+esc(x.title||'Extra')+' <small>'+fdate(x.date)+'</small></div>'}).join(''):'<br><small>Extra нет.</small>')}
+  if(has(['расход','потрат','затрат'])&&has(['список','какие','покажи','детал','на что','все '])){var Z=(c.exp||[]).slice().sort(function(x,y){return x.date<y.date?1:-1});return'<b>'+esc(c.name)+'</b>: расходы '+money(expOf(c))+(Z.length?Z.slice(0,12).map(function(x){return'<div class="ai-i">'+m2(x.amount)+' · '+catOf(x.cat).n+(x.vendor?' · '+esc(x.vendor):'')+' <small>'+fdate(x.date)+'</small></div>'}).join(''):'<br><small>Расходов нет.</small>')}
+  if(has(['заметк','комментар','примечан'])&&c.note)return'<b>'+esc(c.name)+'</b>:<br>'+esc(c.note).replace(/\n/g,'<br>')}
+ // клиенты компании
+ if(!found.length&&has(['клиент','проект','сколько','покажи','список'])){
+  var q2=q;for(var i=0;i<D.cos.length;i++){var fw=aiN(D.cos[i].name).split(/\s+/)[0];if(fw.length>=4&&q2.indexOf(fw)>-1){var CL=D.cl.filter(function(c){return c.co===D.cos[i].id});return'<b>'+esc(D.cos[i].name)+': '+CL.length+'</b>'+CL.slice(0,12).map(aiClLine).join('')}}}
+ // оплаты за период
+ if(!found.length&&!E.length&&has(['кто платил','кто оплатил','какие оплаты','последние оплаты','последние платежи','поступления','кто заплатил'])){
+  var PL=[];D.cl.forEach(function(c){(c.payments||[]).forEach(function(p){if(has(['последн'])||inR(p.date,R.r))PL.push({c:c,p:p})})});
+  PL.sort(function(x,y){return x.p.date<y.p.date?1:-1});if(!PL.length)return'Оплат '+R.lb+' нет.';
+  return'<b>Оплаты '+(has(['последн'])?'(последние)':R.lb)+':</b>'+PL.slice(0,10).map(function(x){return'<div class="ai-i"><b>'+m2(x.p.amount)+'</b> · '+esc(x.c.name)+' <small>'+fdate(x.p.date)+' · '+esc(x.p.method||'')+'</small></div>'}).join('')}
+ // воронка в деньгах
+ if(!found.length&&has(['в работе','потенциал','сумма договоров','общая сумма','на сколько'])){
+  var A=D.cl.filter(function(c){return c.st!=='done'&&c.st!=='lost'}),sm=A.reduce(function(s,c){return s+rv(c)},0),pd3=A.reduce(function(s,c){return s+c.paid},0);
+  return'<b>В работе: '+A.length+' проектов</b><br>Сумма договоров: '+money(sm)+'<br>Уже оплачено: '+money(pd3)+'<br>Осталось получить: <b>'+money(sm-pd3)+'</b>'}
+ return null}
 function aiAnswer(raw){
  var q=aiN(raw),found=aiFind(q),dt=aiDate(q),h='';
- var cmd=aiCmd(q,found);if(cmd)return cmd;
+ var cmd=aiCmd(q,found,raw);if(cmd)return cmd;
+ var rd=aiRead(raw,q,found,dt);if(rd)return rd;
  var isProfit=aiHas(q,['прибыл','маржа','маржин','заработ','расход','доход','потрат','затрат']),isDebt=aiHas(q,['долг','неоплач','счет','счёт','должн','остаток','инвойс']),isEv=aiHas(q,['ехать','поеду','поехать','визит','встреч','расписан','план','куда','к кому','график'])||(aiHas(q,['осмотр','замер'])&&!aiHas(q,['этап','клиент']));
- if(aiHas(q,['что умеешь','помощь','помоги','что ты умеешь','help'])&&!found.length)return'Я отвечаю по вашим данным и умею вносить записи. Например:<br>• Добавь в проект Afton 15000 extra и расходы 2000<br>• Slava оплатил 5000<br>• К кому мне завтра ехать?<br>• Что у меня в пятницу?<br>• Прибыль по Славе<br>• Неоплаченные счета<br>• Сколько получил за неделю<br>• Телефон Maple Trade<br>• Клиенты на этапе Estimate<br>• Какие задачи на сегодня';
+ if(aiHas(q,['что умеешь','помощь','помоги','что ты умеешь','help'])&&!found.length)return AIHELP;
  if(found.length&&!isEv){var c=found[0];
   if(found.length>1&&found.length<=4&&!isProfit)return'Нашёл несколько клиентов:'+found.map(function(x){return'<div class="ai-i">'+aiCard(x)+'</div>'}).join('');
   if(isProfit)return aiProfit(c);
@@ -844,7 +1057,7 @@ function aiAnswer(raw){
  return'Не понял вопрос. Попробуйте, например: «К кому завтра ехать?», «Прибыль по Славе», «Неоплаченные счета». Напишите «помощь», чтобы увидеть все примеры.'}
 function aiRender(){
  var m=$('aimsg');if(!m)return;
- m.innerHTML=AIH.length?AIH.map(function(x){return'<div class="ai-m '+(x.u?'u':'a')+'">'+(x.u?esc(x.t):x.h)+'</div>'}).join(''):'<div class="ai-m a">Привет! Я отвечаю по данным вашей CRM: визиты, прибыль, счета, клиенты. Спросите или выберите ниже.</div>';
+ m.innerHTML=AIH.length?AIH.map(function(x){return'<div class="ai-m '+(x.u?'u':'a')+'">'+(x.u?esc(x.t):x.h)+'</div>'}).join(''):'<div class="ai-m a">Привет! Напишите, что записать, например «Slava платил 15000», и я покажу карточку на одобрение. Или спросите: визиты, прибыль, долги, работники. Нажмите «Что умеешь?», чтобы увидеть все примеры.</div>';
  m.scrollTop=m.scrollHeight}
 
 var CS={cur:'0',prev:null,op:null,fresh:true,lastOp:null,lastVal:null,err:false};
@@ -881,10 +1094,10 @@ var TL=[['ru','Русский'],['en','English'],['uk','Українська'],[
 var TS={mode:'ai',from:'auto',to:'en',tok:0,cache:{},dt:0,last:'',det:''};
 function tlName(c){for(var i=0;i<TL.length;i++)if(TL[i][0]===c||TL[i][0].split('-')[0]===c)return TL[i][1];return c}
 function aiOpen(){
- $('ai').innerHTML='<div class="ah"><button class="lk" data-act="aiclose">Закрыть</button><div class="seg2"><button data-act="aimode" data-k="ai" class="'+(TS.mode==='ai'?'on':'')+'">Помощник</button><button data-act="aimode" data-k="tr" class="'+(TS.mode==='tr'?'on':'')+'">Перевод</button><button data-act="aimode" data-k="calc" class="'+(TS.mode==='calc'?'on':'')+'">Калькулятор</button></div></div><div id="abody"></div>';
+ $('ai').innerHTML='<div class="ah"><div class="seg2"><button data-act="aimode" data-k="ai" class="'+(TS.mode==='ai'?'on':'')+'">Помощник</button><button data-act="aimode" data-k="tr" class="'+(TS.mode==='tr'?'on':'')+'">Перевод</button><button data-act="aimode" data-k="calc" class="'+(TS.mode==='calc'?'on':'')+'">Калькулятор</button></div><button class="ax" data-act="aiclose" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="abody"></div>';
  $('ai').classList.add('on');TS.mode==='tr'?trView():(TS.mode==='calc'?calcView():aiChat())}
 function aiChat(){
- $('abody').innerHTML='<div class="am" id="aimsg"></div><div class="aq">'+['К кому завтра ехать?','Что сегодня?','Неоплаченные счета','Прибыль за месяц','Задачи'].map(function(q){return'<button data-act="aiq" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'<button data-act="aiclr">Очистить чат</button></div><div class="ai-in"><input id="aiq" placeholder="Спросите про клиентов, визиты, прибыль…" autocomplete="off"><button data-act="aisend">→</button></div>';aiRender()}
+ $('abody').innerHTML='<div class="am" id="aimsg"></div><div class="aq">'+['К кому завтра ехать?','Что сегодня?','Кто мне должен?','Прибыль за месяц','Топ проектов','Задачи','Что умеешь?'].map(function(q){return'<button data-act="aiq" data-q="'+esc(q)+'">'+esc(q)+'</button>'}).join('')+'<button data-act="aiclr">Очистить чат</button></div><div class="ai-in"><input id="aiq" placeholder="Напишите команду или вопрос…" autocomplete="off"><button data-act="aisend">→</button></div>';aiRender()}
 function trOpts(auto,sel){return(auto?'<option value="auto"'+(sel==='auto'?' selected':'')+'>Авто</option>':'')+TL.map(function(l){return'<option value="'+l[0]+'"'+(sel===l[0]?' selected':'')+'>'+l[1]+'</option>'}).join('')}
 function trHist(){try{return JSON.parse(localStorage.getItem('crmtr')||'[]')}catch(e){return[]}}
 function trView(){
@@ -1260,7 +1473,7 @@ var VIEWS={emp:vEmp,cl:vCl,cal:vCal,map:vMap,sum:vSum,set:vSet},AFTER={cl:aCl,ma
 function render(){
  document.documentElement.classList.toggle('nx',!!D.set.neon);
  if(S.tab==='emp'&&!D.set.empOn)S.tab='cl';
- $('hd').innerHTML=LOGO;
+ $('hd').innerHTML=LOGO+'<button class="coin" data-act="bal" aria-label="Баланс">'+COIN+'</button>';
  var y=window.scrollY;
  $('view').innerHTML=VIEWS[S.tab]();
  if(AFTER[S.tab])AFTER[S.tab]();
@@ -1270,6 +1483,37 @@ function render(){
 }
 function openSh(h){$('pn').innerHTML=h;$('sh').classList.add('on');$('pn').scrollTop=0}
 function closeSh(){$('sh').classList.remove('on');FM=null;EM=null;XM=null}
+
+/* ===== Баланс (v27) ===== */
+var BV='all';
+var COIN='<svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e0a928"/><stop offset="1" stop-color="#a97712"/></linearGradient></defs><circle cx="20" cy="20" r="18.5" fill="url(#cg)"/><circle cx="20" cy="20" r="15.2" fill="#0b1a24"/><circle cx="20" cy="20" r="13.2" fill="none" stroke="rgba(255,200,80,.18)" stroke-width="1"/><path d="M20 10v20" stroke="#e8b43a" stroke-width="2.2" stroke-linecap="round"/><path d="M24.6 15.6c-.6-1.7-2.3-2.7-4.6-2.7-2.7 0-4.5 1.3-4.5 3.2 0 4.4 9.4 2.3 9.4 6.9 0 2-1.9 3.4-4.8 3.4-2.5 0-4.3-1-5-2.8" fill="none" stroke="url(#cg)" stroke-width="2.4" stroke-linecap="round"/></svg>';
+function balRange(){var t=today();if(BV==='week'){var w=wkS(t);return[w,addD(w,6)]}if(BV==='month'){var d=pd(t);return[ymd(new Date(d.getFullYear(),d.getMonth(),1)),ymd(new Date(d.getFullYear(),d.getMonth()+1,0))]}return null}
+function balData(r){
+ var o={inc:0,ex:0,wp:0,hst:0,cat:{},co:{}},ok=function(d){return!r||inR(d,r)};
+ D.cl.forEach(function(c){var k=o.co[c.co]=o.co[c.co]||{i:0,e:0};
+  (c.payments||[]).forEach(function(p){if(ok(p.date)){var v=+p.amount||0;o.inc+=v;k.i+=v}});
+  (c.exp||[]).forEach(function(e){if(ok(e.date)){var v=+e.amount||0;o.ex+=v;k.e+=v;o.cat[e.cat]=(o.cat[e.cat]||0)+v}})});
+ D.pay.forEach(function(p){if(ok(p.date)){o.wp+=+p.amount||0;o.hst+=+p.hst||0}});
+ return o}
+function balOpen(keep){
+ var all=balData(null),per=BV==='all'?all:balData(balRange()),avail=all.inc-all.ex-all.wp-all.hst;
+ var rec=0;D.cl.forEach(function(c){if(c.st!=='lost'){var x=rv(c)-(+c.paid||0);if(x>0)rec+=x}});
+ var owe=0;D.emp.forEach(function(e){var g=eAgg(ALLR,e.id);if(g.bal>0.005)owe+=g.bal});
+ var out=per.wp+per.hst,res=per.inc-per.ex-out,GR='#22c55e',RD='#ef4444';
+ var lb=BV==='week'?'за эту неделю':BV==='month'?'за этот месяц':'за всё время';
+ var tile=function(t,v,c){return'<div class="bt"><span>'+t+'</span><b style="color:'+c+'">'+v+'</b></div>'};
+ var cats=CATS.filter(function(k){return per.cat[k.k]>0}),mx=Math.max.apply(null,cats.map(function(k){return per.cat[k.k]}).concat([1]));
+ var cos=D.cos.map(function(c){var k=per.co[c.id]||{i:0,e:0};return{c:c,i:k.i,e:k.e}}).filter(function(x){return x.i||x.e});
+ var h='<div class="shh"><span></span><b>Баланс</b><button class="lk b" data-act="cx">Готово</button></div>'
+ +'<div class="bbig"><span>Доступный баланс</span><b style="color:'+(avail>=0?GR:RD)+'">'+m2(avail)+'</b><small>Поступления от клиентов − расходы − выплаты работникам (за всё время)</small></div>'
+ +'<div class="seg" style="margin:12px 0 8px">'+[['all','Всё время'],['month','Месяц'],['week','Неделя']].map(function(x){return'<button class="'+(BV===x[0]?'on':'')+'" data-act="balp" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
+ +'<div class="bg">'+tile('Поступления',money(per.inc),GR)+tile('Расходы по проектам',money(per.ex),'#f97316')+tile('Выплаты работникам',money(out),'#60a5fa')+tile('Итог '+lb,(res>=0?'+':'')+money(res),res>=0?GR:RD)+'</div>'
+ +(per.hst>0?'<div class="sub" style="margin:2px 2px 8px">В выплатах работникам HST: '+m2(per.hst)+'</div>':'')
+ +'<div class="hd2">Что ещё впереди</div><div class="bl"><span>Ждём от клиентов</span><b style="color:'+GR+'">'+money(rec)+'</b></div><div class="bl"><span>Должен работникам</span><b style="color:#f59e0b">'+money(owe)+'</b></div><div class="bl"><span>Баланс после всех расчётов</span><b style="color:'+(avail+rec-owe>=0?GR:RD)+'">'+money(avail+rec-owe)+'</b></div>'
+ +(cats.length?'<div class="hd2">Расходы по видам · '+lb+'</div>'+cats.map(function(k){return'<div class="bb"><span>'+k.n+'</span><i style="width:'+Math.max(4,Math.round(per.cat[k.k]/mx*100))+'%;background:'+k.c+'"></i><b>'+money(per.cat[k.k])+'</b></div>'}).join(''):'')
+ +(cos.length>1||(cos.length&&D.cos.length>1)?'<div class="hd2">По компаниям · '+lb+'</div>'+cos.map(function(x){return'<div class="bl"><span>'+esc(x.c.name)+'</span><b><span style="color:'+GR+'">+'+money(x.i)+'</span> <span style="color:#f97316">−'+money(x.e)+'</span></b></div>'}).join(''):'')
+ +'<div class="sub" style="margin:14px 2px 4px">Банковские счета не подключены: баланс считается по записям в CRM (оплаты клиентов, расходы, выплаты). Расходы по табелю считаются через выплаты работникам, чтобы не учесть их дважды.</div>';
+ var sc=keep?$('pn').scrollTop:0;openSh(h);$('pn').scrollTop=sc}
 
 var FM=null,EM=null;
 function cform(id){
@@ -1476,6 +1720,8 @@ document.addEventListener('click',function(ev){
  else if(a==='aiclose'){$('ai').classList.remove('on');$('ai').innerHTML=''}
  else if(a==='aiclr'){AIH=[];aiRender()}
  else if(a==='aiyes'){var ar=aiApply();AIH.push({h:ar});aiRender()}
+ else if(a==='aiundo'){AIH.push({h:aiUndo()});aiRender()}
+ else if(a==='aidrop'){if(AIP){AIP.acts.splice(+d.i,1);AIH.push({h:AIP.acts.length?aiCardHtml():(AIP=null,'Всё убрано, ничего не записываю.')});aiRender()}}
  else if(a==='aino'){AIP=null;AIH.push({h:'Отменено.'});aiRender()}
  else if(a==='aimode'){TS.mode=d.k;aiOpen()}
  else if(a==='cb')calcKey(d.k);
@@ -1487,6 +1733,9 @@ document.addEventListener('click',function(ev){
  else if(a==='trshare'){if(navigator.share)navigator.share({text:TS.last}).catch(function(){});else trCopy(t)}
  else if(a==='trhi'){var hh=trHist()[+d.i];if(hh){TS.from=hh.f;TS.to=hh.t;trView();$('trin').value=hh.a;trRun()}}
  else if(a==='aiq')aiSend(d.q);
+ else if(a==='bal'){balOpen()}
+ else if(a==='balp'){BV=d.k;balOpen(true)}
+ else if(a==='balopen'){$('ai').classList.remove('on');balOpen()}
  else if(a==='aisend')aiSend();
  else if(a==='aibtn')aiOpen();
  else if(a==='coicon'){D.cos.forEach(function(c){if(c.id===+d.id)c.icon=d.k});save();render()}
@@ -1528,7 +1777,7 @@ document.addEventListener('change',function(ev){
  else if(t.id==='ecl'&&EM){var c=clOf(+t.value);if(c){$('ec').value=c.co}}
 });
 if(navigator.storage&&navigator.storage.persist){try{navigator.storage.persist()}catch(e){}}
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js?v=24').catch(function(){})}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js?v=27').catch(function(){})}
 render();
 </script>
 </body>
